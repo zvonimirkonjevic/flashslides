@@ -47,19 +47,19 @@ export function Hero() {
             </span>
             <span className="block">
               <span
-                className="rise rise-word"
+                className="rise rise-word brand-ink"
                 style={{ animationDelay: "215ms" }}
               >
                 built
               </span>{" "}
               <span
-                className="rise rise-word"
+                className="rise rise-word brand-ink"
                 style={{ animationDelay: "260ms" }}
               >
                 for
               </span>{" "}
               <span
-                className="rise rise-word"
+                className="rise rise-word brand-ink"
                 style={{ animationDelay: "305ms" }}
               >
                 agents

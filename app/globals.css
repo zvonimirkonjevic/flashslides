@@ -25,6 +25,9 @@
   --brand: #2a6af2;
   --brand-lo: #1b4fcc;
   --ring-light: #2a6af2e6;
+  --ink-from: #5189f8;
+  --ink-via: var(--brand);
+  --ink-to: var(--brand-lo);
   --tile-top: #fafbff;
   --tile-bottom: #e6ebf5;
   --tile-edge-top: #ffffff;
@@ -72,6 +75,9 @@ html.dark .fs-landing {
   --color-accent-soft: #7aa6ff;
   --color-mint: #4cc296;
   --ring-light: #7aa6ffe6;
+  --ink-from: #d6e4ff;
+  --ink-via: var(--brand-hi);
+  --ink-to: var(--brand);
   --tile-top: #182647;
   --tile-bottom: #0d162b;
   --tile-edge-top: #ffffff24;
@@ -136,6 +142,22 @@ html.dark:has(.fs-landing) {
   font-synthesis: none;
   font-feature-settings: normal;
   font-weight: 400;
+}
+
+/* Headline words filled with the brand gradient. The padding keeps descenders
+   and side bearings inside the painted box; the margins cancel it in layout. */
+.fs-landing .brand-ink {
+  margin: 0 -0.08em -0.22em;
+  padding: 0 0.08em 0.22em;
+  background: linear-gradient(
+    180deg,
+    var(--ink-from) 0%,
+    var(--ink-via) 45%,
+    var(--ink-to) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Hero badge: a light circling its outline and a softly pulsing mark. Only
