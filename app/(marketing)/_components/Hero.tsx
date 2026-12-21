@@ -69,12 +69,16 @@ export function Hero() {
           </h1>
 
           <p
-            className="rise mt-7 max-w-[580px] text-balance text-[17px] leading-[1.55] text-[color:var(--color-text-soft)] sm:mt-8 sm:text-[19px]"
+            className="rise mt-9 max-w-[580px] text-balance text-[17px] leading-[1.55] text-[color:var(--color-text-soft)] sm:mt-10 sm:text-[19px]"
             style={{ animationDelay: "380ms" }}
           >
-            Turn any document into an on-brand deck: HTML with presenter
-            mode, PDF and PPTX. Every slide built and checked. Pay only for
-            decks that get built.
+            <span className="block">
+              Turn any document into an{" "}
+              <span className="whitespace-nowrap">on-brand</span> HTML, PDF and PPTX deck.
+            </span>{" "}
+            <span className="block">
+              Every slide checked. Pay only for decks that get built.
+            </span>
           </p>
 
           <div
