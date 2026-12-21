@@ -24,6 +24,7 @@
   --brand-hi: #7aa6ff;
   --brand: #2a6af2;
   --brand-lo: #1b4fcc;
+  --ring-light: #2a6af2e6;
   --tile-top: #fafbff;
   --tile-bottom: #e6ebf5;
   --tile-edge-top: #ffffff;
@@ -70,6 +71,7 @@ html.dark .fs-landing {
   --color-accent: #2a6af2;
   --color-accent-soft: #7aa6ff;
   --color-mint: #4cc296;
+  --ring-light: #7aa6ffe6;
   --tile-top: #182647;
   --tile-bottom: #0d162b;
   --tile-edge-top: #ffffff24;
@@ -134,6 +136,68 @@ html.dark:has(.fs-landing) {
   font-synthesis: none;
   font-feature-settings: normal;
   font-weight: 400;
+}
+
+/* Hero badge: a light circling its outline and a softly pulsing mark. Only
+   transforms and opacity animate, so neither repaints. The stops give the long
+   and short sides time in proportion to their length, for a constant speed. */
+@keyframes fs-badge-orbit {
+  45% {
+    transform: translate(50%, 0);
+  }
+  50% {
+    transform: translate(50%, 50%);
+  }
+  95% {
+    transform: translate(0, 50%);
+  }
+}
+
+@keyframes fs-pulse {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.fs-landing .badge-ring {
+  position: relative;
+  isolation: isolate;
+}
+
+.fs-landing .badge-light {
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* Twice the badge's size and centred on its top left corner, so moving by 50%
+   lands on the next corner */
+.fs-landing .badge-light::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(72px 28px, var(--ring-light), transparent);
+  transform: translate(0, 0);
+  animation: fs-badge-orbit 5s linear infinite;
+}
+
+/* Covers all but the 1px outline */
+.fs-landing .badge-light::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--color-panel);
+}
+
+.fs-landing .live-mark {
+  animation: fs-pulse 2.2s ease-in-out infinite;
 }
 
 .fs-landing .slide-mark {
@@ -512,6 +576,8 @@ html.dark:has(.fs-landing) {
 
 @media (prefers-reduced-motion: reduce) {
   .fs-landing .rise,
+  .fs-landing .badge-light::before,
+  .fs-landing .live-mark,
   .fs-landing .swap-in,
   .fs-landing .cursor-blink,
   .fs-landing .reveal .flow-light {

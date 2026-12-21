@@ -7,10 +7,11 @@ export function Hero() {
         <div className="mx-auto flex max-w-[960px] flex-col items-center text-center">
           <a
             href="#features"
-            className="group rise pressable inline-flex h-8 items-center gap-2.5 rounded-full bg-[color:var(--color-panel)] px-3 text-[13px] font-medium text-[color:var(--color-text-soft)] shadow-[var(--shadow-edge),0_1px_2px_rgb(11_29_63/0.05)] hover:text-[color:var(--color-text)]"
+            className="group rise badge-ring pressable inline-flex h-8 items-center gap-2.5 rounded-full bg-[color:var(--color-panel)] px-3 text-[13px] font-medium text-[color:var(--color-text-soft)] shadow-[var(--shadow-edge),0_1px_2px_rgb(11_29_63/0.05)] hover:text-[color:var(--color-text)]"
             style={{ animationDelay: "30ms" }}
           >
-            <span className="slide-mark w-[13px]" aria-hidden="true" />
+            <span className="badge-light" aria-hidden="true" />
+            <span className="slide-mark live-mark w-[13px]" aria-hidden="true" />
             Introducing the Flashslides MCP server
             <span
               aria-hidden="true"
