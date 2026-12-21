@@ -445,6 +445,37 @@ html.dark:has(.fs-landing) {
   transform: translateY(0);
 }
 
+/* Light passing along the files-to-deck arrows, then resting out of view */
+@keyframes fs-flow {
+  0% {
+    mask-position: var(--flow-from);
+  }
+  32%,
+  100% {
+    mask-position: var(--flow-to);
+  }
+}
+
+.fs-landing .flow-light {
+  --flow-from: 0 -150%;
+  --flow-to: 0 250%;
+  mask: linear-gradient(180deg, transparent, #000, transparent)
+    var(--flow-from) / 100% 60% no-repeat;
+}
+
+@media (width >= 48rem) {
+  .fs-landing .flow-light {
+    --flow-from: -150% 0;
+    --flow-to: 250% 0;
+    mask-image: linear-gradient(90deg, transparent, #000, transparent);
+    mask-size: 60% 100%;
+  }
+}
+
+.fs-landing .reveal[data-visible="true"] .flow-light {
+  animation: fs-flow 5s ease-in-out infinite;
+}
+
 .fs-landing .pressable {
   transition:
     transform 0.16s var(--ease-out-strong),
@@ -482,7 +513,8 @@ html.dark:has(.fs-landing) {
 @media (prefers-reduced-motion: reduce) {
   .fs-landing .rise,
   .fs-landing .swap-in,
-  .fs-landing .cursor-blink {
+  .fs-landing .cursor-blink,
+  .fs-landing .reveal .flow-light {
     animation: none !important;
   }
   .fs-landing .reveal {

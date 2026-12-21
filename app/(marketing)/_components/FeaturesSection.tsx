@@ -1,6 +1,7 @@
 import { AGENTS } from "./AgentIcons";
 import { PromptRotator } from "./PromptRotator";
 import { Reveal } from "./Reveal";
+import { SourceFlow } from "./SourceFlow";
 
 const SKILL_COMMAND = "/flashslides";
 
@@ -49,6 +50,24 @@ export function FeaturesSection() {
         </Reveal>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {/* Many files, one source */}
+          <Reveal className="lg:col-span-2">
+            <article className={CARD}>
+              <div className={`${STAGE} sm:py-12`}>
+                <SourceFlow />
+              </div>
+              <div className={CAPTION}>
+                <h3 className={TITLE}>Many files. One source.</h3>
+                <p className={BODY}>
+                  Hand over PDFs, Word files, spreadsheets or notes. Your agent
+                  combines them into one markdown file, and Flashslides builds
+                  the whole deck from it, so every chart number comes from what
+                  you sent.
+                </p>
+              </div>
+            </article>
+          </Reveal>
+
           {/* Prompt to deck */}
           <Reveal>
             <article className={CARD}>
