@@ -1,10 +1,16 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Flashslides — the slide engine built for agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const lockup = await readFile(
+    join(process.cwd(), "assets/flashslides-lockup-dark.svg"),
+    "base64",
+  );
   return new ImageResponse(
     (
       <div
@@ -34,20 +40,12 @@ export default function OpenGraphImage() {
             color: "#8296bc",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <div
-              style={{
-                width: "26px",
-                height: "15px",
-                borderRadius: "4px",
-                background:
-                  "linear-gradient(180deg, #7aa6ff 0%, #2a6af2 45%, #1b4fcc 100%)",
-              }}
-            />
-            <span style={{ color: "#f3f6fd", fontWeight: 600 }}>
-              flashslides
-            </span>
-          </div>
+          <img
+            src={`data:image/svg+xml;base64,${lockup}`}
+            alt=""
+            width={200}
+            height={52}
+          />
           <span>MCP SERVER · CLAUDE PLUGIN</span>
         </div>
 
