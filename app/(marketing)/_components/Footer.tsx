@@ -1,26 +1,12 @@
 import { FooterWordmark } from "./FooterWordmark";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer className="isolate border-t border-[color:var(--color-rule-soft)]">
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-12 gap-x-6 gap-y-10 px-6 py-14 sm:px-8 sm:py-16">
         <div className="col-span-12 flex flex-col gap-4 lg:col-span-6">
-          <div className="flex items-center gap-2.5 text-[14px] font-medium">
-            <span className="tile flex size-6 shrink-0 items-center justify-center rounded-[7px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/flashslides.svg"
-                alt=""
-                aria-hidden="true"
-                width={16}
-                height={16}
-                className="h-4 w-4"
-              />
-            </span>
-            <span className="tracking-[-0.01em] text-[color:var(--color-text)]">
-              flashslides
-            </span>
-          </div>
+          <Logo />
           <p className="max-w-[38ch] text-[14px] leading-[1.6] text-[color:var(--color-muted)]">
             An MCP server that turns documents into on-brand HTML, PDF and
             PPTX slide decks.
