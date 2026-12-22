@@ -117,7 +117,7 @@ export function SourceFlow() {
         <div className="flex flex-col gap-1 px-4 py-3.5">
           {MARKDOWN.map(({ mark, text, bars }, i) => (
             <div key={i} className="flex h-[18px] items-center gap-2">
-              {mark && <span className="text-[color:var(--color-accent)]">{mark}</span>}
+              {mark && <span className="text-[color:var(--color-accent-soft)]">{mark}</span>}
               {text}
               {bars?.map((width) => (
                 <span

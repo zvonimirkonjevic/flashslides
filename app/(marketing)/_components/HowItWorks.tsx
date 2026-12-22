@@ -57,7 +57,7 @@ export function HowItWorks() {
               </p>
               <div className="mt-auto rounded-xl bg-[color:var(--color-panel-hi)] px-4 py-3.5 text-[13px]">
                 <div className="flex gap-2 leading-[1.5]">
-                  <span className="shrink-0 font-mono text-[color:var(--color-accent)]">›</span>
+                  <span className="shrink-0 font-mono text-[color:var(--color-accent-soft)]">›</span>
                   <span className="text-[color:var(--color-text)]">Public release coming soon.</span>
                 </div>
                 <div className="mt-3 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[color:var(--color-muted)]">
@@ -91,7 +91,7 @@ export function HowItWorks() {
                   <span className="text-[color:var(--color-text)]">Make a 12-slide deck from Q3-strategy.pdf, styled like acme.com</span>
                 </div>
                 <div className="flex gap-2 leading-[1.5]">
-                  <span className="shrink-0 font-mono text-[color:var(--color-accent)]">agent</span>
+                  <span className="shrink-0 font-mono text-[color:var(--color-accent-soft)]">agent</span>
                   <span className="text-[color:var(--color-text)]">Which language?</span>
                 </div>
               </div>
@@ -118,7 +118,7 @@ export function HowItWorks() {
               </p>
               <div className="mt-auto rounded-xl bg-[color:var(--color-panel-hi)] px-4 py-3.5 text-[13px]">
                 <div className="flex gap-2 leading-[1.5]">
-                  <span className="shrink-0 font-mono text-[color:var(--color-accent)]">agent</span>
+                  <span className="shrink-0 font-mono text-[color:var(--color-accent-soft)]">agent</span>
                   <span className="text-[color:var(--color-text)]">Deck ready: deck.html, deck.pdf, deck.pptx</span>
                 </div>
                 <div className="mt-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[color:var(--color-mint)]">

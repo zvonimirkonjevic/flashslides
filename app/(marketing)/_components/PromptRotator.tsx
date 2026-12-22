@@ -48,7 +48,7 @@ export function PromptRotator() {
     <div className="w-full rounded-xl bg-[color:var(--color-panel)] shadow-[var(--shadow-window)]">
       <div className="flex min-h-[176px] items-center px-5 py-8 font-mono text-[14.5px] leading-[1.6] text-[color:var(--color-text)] sm:text-[15px]">
         <p key={promptIdx} className="swap-in">
-          <span className="text-[color:var(--color-accent)]">{SKILL_COMMAND}</span>{" "}
+          <span className="text-[color:var(--color-accent-soft)]">{SKILL_COMMAND}</span>{" "}
           {PROMPTS[promptIdx]}
           <span
             aria-hidden="true"

@@ -105,7 +105,7 @@ export function Hero() {
                 >
                   <span
                     aria-hidden="true"
-                    className="text-[color:var(--color-accent)]"
+                    className="text-[color:var(--color-accent-soft)]"
                   >
                     /
                   </span>
