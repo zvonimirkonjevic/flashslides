@@ -415,6 +415,17 @@ html.dark:has(.fs-landing) {
   box-shadow: 0 0.1em 0.2em #0f2e8040;
 }
 
+/* FAQ: a full-width band a step darker than the page. */
+.fs-landing .faq-band {
+  --color-rule-soft: #dfe4ed;
+  background: #f1f3f7;
+}
+
+html.dark .fs-landing .faq-band {
+  --color-rule-soft: #e6ebf514;
+  background: #02040a;
+}
+
 /* Footer Wordmark */
 .fs-landing .wordmark {
   container-type: inline-size;

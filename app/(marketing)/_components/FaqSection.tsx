@@ -9,8 +9,8 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-heading">
-      <div className="mx-auto w-full max-w-[1200px] px-6 pb-24 sm:px-8 sm:pb-32">
+    <section id="faq" aria-labelledby="faq-heading" className="faq-band">
+      <div className="mx-auto w-full max-w-[1200px] px-6 pt-14 pb-24 sm:px-8 sm:pt-20 sm:pb-32">
         <Reveal>
           <div className="folio">
             <span className="flex items-center gap-2.5">

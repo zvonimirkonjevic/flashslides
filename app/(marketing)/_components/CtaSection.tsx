@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 export function CtaSection() {
   return (
     <section id="install" aria-labelledby="install-heading">
-      <div className="mx-auto w-full max-w-[1200px] px-6 pb-20 sm:px-8 sm:pb-24">
+      <div className="mx-auto w-full max-w-[1200px] px-6 py-20 sm:px-8 sm:py-24">
         <Reveal>
           <div className="brand-slide flex flex-col rounded-[22px] px-6 py-6 sm:rounded-[36px] sm:px-10 sm:py-8 lg:aspect-[16/9] lg:px-14 lg:py-11">
             <div className="folio">
