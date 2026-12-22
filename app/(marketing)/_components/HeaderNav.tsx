@@ -137,11 +137,11 @@ export function HeaderNav() {
             </ul>
             <div className="mt-1.5 border-t border-[color:var(--color-rule-soft)] pt-1.5 sm:hidden">
               <a
-                href="#install"
+                href="#waitlist"
                 onClick={() => setMenuOpen(false)}
                 className="btn-primary flex h-9 w-full items-center justify-center rounded-xl px-3 text-[13.5px] font-medium"
               >
-                Get started
+                Join the waitlist
               </a>
             </div>
           </nav>

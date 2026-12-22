@@ -14,10 +14,10 @@ export function Header() {
         <div className="flex items-center gap-2.5 sm:gap-3">
           <ThemeToggle />
           <a
-            href="#install"
+            href="#waitlist"
             className="btn-primary hidden h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-[13.5px] font-medium sm:inline-flex"
           >
-            Get started
+            Join the waitlist
           </a>
           <HeaderNav />
         </div>

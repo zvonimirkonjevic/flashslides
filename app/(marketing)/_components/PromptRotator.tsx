@@ -62,8 +62,8 @@ export function PromptRotator() {
           <AgentInlineStrip />
         </span>
         <a
-          href="#install"
-          aria-label="See how to get started"
+          href="#waitlist"
+          aria-label="Join the waitlist"
           className="pressable group flex size-8 items-center justify-center rounded-full bg-[color:var(--color-text)] text-[color:var(--color-ink)] hover:opacity-85"
         >
           <ArrowUp

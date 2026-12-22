@@ -367,6 +367,7 @@ html.dark:has(.fs-landing) {
   --color-text: #ffffff;
   --color-muted: #ffffffeb;
   --color-dim: #ffffffb3;
+  --color-accent: #ffffff;
   color: #ffffff;
   background:
     radial-gradient(58% 65% at 18% 0%, #7aa6ff40, transparent 70%),
@@ -587,7 +588,7 @@ html.dark .fs-landing .faq-band {
 }
 
 /* Preserve native border-radius (e.g. rounded-full) on focus-visible */
-.fs-landing :where(a, button, [role="button"], [tabindex="0"]):focus-visible {
+.fs-landing :where(a, button, input, [role="button"], [tabindex="0"]):focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }

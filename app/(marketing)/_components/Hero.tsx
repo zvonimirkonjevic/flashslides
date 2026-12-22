@@ -89,10 +89,10 @@ export function Hero() {
             <div className="flex flex-col items-center gap-5">
               <div className="flex flex-col items-center gap-3 sm:flex-row">
                 <a
-                  href="#install"
+                  href="#waitlist"
                   className="btn-primary inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[14.5px] font-medium"
                 >
-                  Get started
+                  Join the waitlist
                   <ArrowRight
                     aria-hidden="true"
                     className="btn-arrow -mr-1 size-3.5 opacity-70"

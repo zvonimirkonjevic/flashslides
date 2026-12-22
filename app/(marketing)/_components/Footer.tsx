@@ -54,7 +54,7 @@ export function Footer() {
           <ul className="flex flex-col gap-2.5">
             <li>
               <a
-                href="#install"
+                href="#waitlist"
                 className="text-[14px] text-[color:var(--color-text-soft)] transition-colors hover:text-[color:var(--color-text)]"
               >
                 MCP server &amp; Claude plugin

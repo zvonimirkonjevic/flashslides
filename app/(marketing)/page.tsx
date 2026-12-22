@@ -1,9 +1,9 @@
-import { CtaSection } from "./_components/CtaSection";
 import { FaqSection } from "./_components/FaqSection";
 import { FeaturesSection } from "./_components/FeaturesSection";
 import { Hero } from "./_components/Hero";
 import { HowItWorks } from "./_components/HowItWorks";
 import { SupportSection } from "./_components/SupportSection";
+import { WaitlistSection } from "./_components/WaitlistSection";
 import { FAQ_ITEMS } from "./_lib/faq";
 
 const STRUCTURED_DATA = {
@@ -42,7 +42,7 @@ export default function Home() {
       <HowItWorks />
       <FeaturesSection />
       <FaqSection />
-      <CtaSection />
+      <WaitlistSection />
       <SupportSection />
     </>
   );
