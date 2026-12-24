@@ -75,10 +75,10 @@ export function Hero() {
           >
             <span className="block">
               Turn any document into an{" "}
-              <span className="whitespace-nowrap">on-brand</span> HTML, PDF and PPTX deck.
+              <span className="whitespace-nowrap">on-brand</span> presentation.
             </span>{" "}
             <span className="block">
-              Every slide checked. Pay only for decks that get built.
+              HTML, PDF and PPTX. Pay only for decks that get built.
             </span>
           </p>
 

@@ -42,9 +42,10 @@ export function FeaturesSection() {
               Your brand. Your numbers. Every slide.
             </h2>
             <p className="max-w-[52ch] text-pretty text-[16px] leading-[1.6] text-[color:var(--color-text-soft)] sm:text-[17.5px]">
-              Every slide follows one brand look, in any language. Each is
-              checked for readable contrast and text that fits, then delivered
-              as interactive HTML with presenter mode, plus PDF and PPTX.
+              Every slide of your presentation follows one brand look, in any
+              language. Each is checked for readable contrast and text that
+              fits, then delivered as interactive HTML with presenter mode,
+              plus PDF and PPTX.
             </p>
           </div>
         </Reveal>
@@ -75,7 +76,7 @@ export function FeaturesSection() {
                 <PromptRotator />
               </div>
               <div className={CAPTION}>
-                <h3 className={TITLE}>Prompt to deck.</h3>
+                <h3 className={TITLE}>Prompt to presentation.</h3>
                 <p className={BODY}>
                   Type{" "}
                   <code className="font-mono text-[0.93em] text-[color:var(--color-text)]">

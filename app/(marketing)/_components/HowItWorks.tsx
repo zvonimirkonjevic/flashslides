@@ -27,7 +27,7 @@ export function HowItWorks() {
               id="how-it-works-heading"
               className="display text-balance text-[36px] leading-[1.04] text-[color:var(--color-text)] sm:text-[48px] lg:text-[60px]"
             >
-              Three steps to a finished deck.
+              Three steps to a presentation.
             </h2>
             <p className="max-w-[52ch] text-pretty text-[16px] leading-[1.6] text-[color:var(--color-text-soft)] sm:text-[17.5px]">
               Hand your agent a document and your brand. Get back an on-brand deck
