@@ -1,5 +1,16 @@
+import Link from "next/link";
+import { GUIDES } from "../_lib/guides";
 import { FooterWordmark } from "./FooterWordmark";
 import { Logo } from "./Logo";
+
+const PRODUCT_LINKS = [
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#features", label: "Features" },
+  { href: "/#faq", label: "FAQ" },
+];
+
+const LINK =
+  "text-[14px] text-[color:var(--color-text-soft)] transition-colors hover:text-[color:var(--color-text)]";
 
 export function Footer() {
   return (
@@ -8,8 +19,8 @@ export function Footer() {
         <div className="col-span-12 flex flex-col gap-4 lg:col-span-6">
           <Logo />
           <p className="max-w-[38ch] text-[14px] leading-[1.6] text-[color:var(--color-muted)]">
-            An MCP server that turns documents into on-brand HTML, PDF and
-            PPTX slide decks.
+            An MCP server that turns documents into on-brand presentations in
+            HTML, PDF and PPTX.
           </p>
         </div>
 
@@ -19,63 +30,29 @@ export function Footer() {
         >
           <div className="caption">Product</div>
           <ul className="flex flex-col gap-2.5">
-            <li>
-              <a
-                href="#how-it-works"
-                className="text-[14px] text-[color:var(--color-text-soft)] transition-colors hover:text-[color:var(--color-text)]"
-              >
-                How it works
-              </a>
-            </li>
-            <li>
-              <a
-                href="#features"
-                className="text-[14px] text-[color:var(--color-text-soft)] transition-colors hover:text-[color:var(--color-text)]"
-              >
-                Features
-              </a>
-            </li>
-            <li>
-              <a
-                href="#faq"
-                className="text-[14px] text-[color:var(--color-text-soft)] transition-colors hover:text-[color:var(--color-text)]"
-              >
-                FAQ
-              </a>
-            </li>
+            {PRODUCT_LINKS.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className={LINK}>
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
         <nav
-          aria-label="Formats and delivery"
+          aria-label="Guides"
           className="col-span-6 flex flex-col gap-4 md:col-span-4 lg:col-span-3"
         >
-          <div className="caption">Delivery</div>
+          <div className="caption">Guides</div>
           <ul className="flex flex-col gap-2.5">
-            <li>
-              <a
-                href="#waitlist"
-                className="text-[14px] text-[color:var(--color-text-soft)] transition-colors hover:text-[color:var(--color-text)]"
-              >
-                MCP server &amp; Claude plugin
-              </a>
-            </li>
-            <li>
-              <a
-                href="#support"
-                className="text-[14px] text-[color:var(--color-text-soft)] transition-colors hover:text-[color:var(--color-text)]"
-              >
-                HTML · PDF · PPTX outputs
-              </a>
-            </li>
-            <li>
-              <a
-                href="#faq"
-                className="text-[14px] text-[color:var(--color-text-soft)] transition-colors hover:text-[color:var(--color-text)]"
-              >
-                Pricing &amp; timing
-              </a>
-            </li>
+            {GUIDES.map(({ path, label }) => (
+              <li key={path}>
+                <Link href={path} className={LINK}>
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>

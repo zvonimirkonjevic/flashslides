@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Plus } from "lucide-react";
 import { FAQ_ITEMS } from "../_lib/faq";
 import { Reveal } from "./Reveal";
@@ -61,7 +62,6 @@ export function FaqSection() {
                     <dt>
                       <button
                         type="button"
-                        id={`faq-button-${idx}`}
                         aria-expanded={isOpen}
                         aria-controls={`faq-panel-${idx}`}
                         onClick={() => setOpenIndex(isOpen ? null : idx)}
@@ -91,8 +91,6 @@ export function FaqSection() {
                     </dt>
                     <dd
                       id={`faq-panel-${idx}`}
-                      role="region"
-                      aria-labelledby={`faq-button-${idx}`}
                       aria-hidden={!isOpen}
                       inert={!isOpen || undefined}
                       className={`faq-panel grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
@@ -104,6 +102,18 @@ export function FaqSection() {
                       <div className="overflow-hidden">
                         <p className="pb-6 pl-10 pr-4 text-[15px] leading-[1.65] text-[color:var(--color-text-soft)]">
                           {item.a}
+                          {item.more && (
+                            <>
+                              {" "}
+                              <Link
+                                href={item.more.path}
+                                className="font-medium text-[color:var(--color-text)] underline decoration-[color:var(--color-rule)] underline-offset-4 transition-colors hover:decoration-[color:var(--color-muted)]"
+                              >
+                                {item.more.text}
+                              </Link>
+                              .
+                            </>
+                          )}
                         </p>
                       </div>
                     </dd>

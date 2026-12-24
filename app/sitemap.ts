@@ -1,14 +1,13 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://flashslides.ai";
+import { GUIDES } from "./(marketing)/_lib/guides";
+import { SITE_URL } from "./_lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: SITE_URL,
-      lastModified: new Date("2026-12-21"),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+    { url: SITE_URL, lastModified: "2026-12-23" },
+    ...GUIDES.map(({ path, updated }) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified: updated,
+    })),
   ];
 }

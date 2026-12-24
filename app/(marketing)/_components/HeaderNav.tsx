@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "#how-it-works", id: "how-it-works", label: "How it works" },
-  { href: "#features", id: "features", label: "Features" },
-  { href: "#faq", id: "faq", label: "FAQ" },
+  { href: "/#how-it-works", id: "how-it-works", label: "How it works" },
+  { href: "/#features", id: "features", label: "Features" },
+  { href: "/#faq", id: "faq", label: "FAQ" },
 ] as const;
 
 export function HeaderNav() {
+  const pathname = usePathname();
   const [activeId, setActiveId] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -44,8 +47,11 @@ export function HeaderNav() {
     );
 
     for (const section of sections) io.observe(section);
-    return () => io.disconnect();
-  }, []);
+    return () => {
+      io.disconnect();
+      setActiveId("");
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -74,7 +80,7 @@ export function HeaderNav() {
         {NAV_LINKS.map(({ href, id, label }) => {
           const isActive = activeId === id;
           return (
-            <a
+            <Link
               key={href}
               href={href}
               aria-current={isActive ? "location" : undefined}
@@ -85,7 +91,7 @@ export function HeaderNav() {
               }`}
             >
               {label}
-            </a>
+            </Link>
           );
         })}
       </nav>
@@ -113,7 +119,7 @@ export function HeaderNav() {
                 const isActive = activeId === id;
                 return (
                   <li key={href}>
-                    <a
+                    <Link
                       href={href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={isActive ? "location" : undefined}
@@ -130,7 +136,7 @@ export function HeaderNav() {
                           className="size-1.5 rounded-full bg-[color:var(--color-accent)]"
                         />
                       )}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}

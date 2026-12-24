@@ -427,6 +427,127 @@ html.dark .fs-landing .faq-band {
   background: #02040a;
 }
 
+/* Guide pages: article text written as plain HTML elements */
+.fs-landing .guide {
+  color: var(--color-text-soft);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.fs-landing .guide :is(h2, h3) {
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.fs-landing .guide h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.028em;
+  margin-top: 56px;
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.fs-landing .guide h3 {
+  margin-top: 32px;
+  font-size: 17.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.fs-landing .guide :is(p, ul, ol, pre, table) {
+  margin-top: 16px;
+}
+
+.fs-landing .guide h3 + p {
+  margin-top: 6px;
+}
+
+.fs-landing .guide :is(ul, ol) {
+  padding-left: 22px;
+}
+
+.fs-landing .guide ul {
+  list-style: disc;
+}
+
+.fs-landing .guide ol {
+  list-style: decimal;
+}
+
+.fs-landing .guide li + li {
+  margin-top: 10px;
+}
+
+.fs-landing .guide li::marker {
+  color: var(--color-muted);
+}
+
+.fs-landing .guide strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.fs-landing .guide a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-dim);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.fs-landing .guide a:hover {
+  text-decoration-color: currentColor;
+}
+
+.fs-landing .guide :is(code, kbd) {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.fs-landing .guide kbd {
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  background: var(--color-panel);
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+.fs-landing .guide pre {
+  border-radius: 12px;
+  background: var(--color-panel-hi);
+  padding: 16px 20px;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.fs-landing .guide table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.fs-landing .guide :is(th, td) {
+  border-bottom: 1px solid var(--color-rule-soft);
+  padding: 13px 16px 13px 0;
+  vertical-align: top;
+}
+
+.fs-landing .guide thead th {
+  border-color: var(--color-rule);
+  color: var(--color-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.fs-landing .guide tbody th {
+  width: 36%;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
 /* Footer Wordmark */
 .fs-landing .wordmark {
   container-type: inline-size;
@@ -541,6 +662,14 @@ html.dark .fs-landing .faq-band {
 .fs-landing .reveal[data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Without JavaScript nothing marks a section visible, so show them all */
+@media (scripting: none) {
+  .fs-landing .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Light passing along the files-to-deck arrows, then resting out of view */

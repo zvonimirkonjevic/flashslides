@@ -1,28 +1,34 @@
+import { BRAND, DOCUMENTS, HTML_DECKS, MCP_SERVER } from "./guides";
+
 export interface FaqItem {
   q: string;
   a: string;
+  more?: { path: string; text: string };
 }
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
     q: "What is Flashslides?",
-    a: "An MCP server, also available as a Claude plugin, that turns a document into a designed, on-brand slide deck. Your AI agent sends the document and tells Flashslides the slide count, language and brand. Flashslides builds the deck on its servers, checks every slide, and returns an interactive HTML deck with presenter mode, plus PDF and PowerPoint (PPTX) files.",
+    a: "An AI presentation maker that works inside your agent. It is an MCP server, also available as a Claude plugin, that turns a document into a designed, on-brand slide deck. Your AI agent sends the document and tells Flashslides the slide count, language and brand. Flashslides builds the deck on its servers, checks every slide, and returns an interactive HTML deck with presenter mode, plus PDF and PowerPoint (PPTX) files.",
   },
   {
-    q: "How is Flashslides different from slide apps or code frameworks?",
+    q: "How is Flashslides different from other presentation tools?",
     a: "Slide tools make you drag boxes; code frameworks let an AI drift off-brand or overflow the slide. Flashslides gives you a finished deck where every slide follows your brand, text fits, and chart numbers come from your document.",
   },
   {
     q: "Which AI agents work with Flashslides?",
     a: "Any agent that can connect to a remote MCP server and run shell commands, including Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Windsurf and Zed. In claude.ai and Claude Cowork, install the Flashslides plugin for Claude.",
+    more: { path: MCP_SERVER.path, text: "How the MCP server works" },
   },
   {
     q: "How does Flashslides keep every slide on-brand?",
     a: "Give your agent a website to copy, a written description (colours, typefaces, rules), or both, e.g. “the site's colours and type, not its logo”. Every slide in the deck follows that brand.",
+    more: { path: BRAND.path, text: "How to describe your brand" },
   },
   {
     q: "What do I get?",
     a: "deck.html, a single file that opens in your browser, with full screen (F) and a presenter view (P) with speaker notes, a timer and a separate audience window; deck.pdf at 1920×1080; and deck.pptx, an editable PowerPoint file you can keep working on. The HTML deck needs an internet connection to open.",
+    more: { path: HTML_DECKS.path, text: "How to present the HTML deck" },
   },
   {
     q: "What does it cost, and when am I charged?",
@@ -39,6 +45,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     q: "What can I send?",
     a: "One document (your agent turns PDFs, notes or several files into one markdown file of up to 5 MB) and up to 12 images, such as photos, product shots or cutouts, as JPEG, PNG or WebP of up to 10 MB each.",
+    more: { path: DOCUMENTS.path, text: "How to prepare your document" },
   },
   {
     q: "Which languages?",
