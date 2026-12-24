@@ -1,18 +1,23 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { SITE_URL } from "../../_lib/site";
-import type { Guide } from "../_lib/guides";
+import { GUIDE_INDEX, type Guide, type GuideMeta } from "../_lib/guides";
 import { JsonLd } from "./JsonLd";
 import { WaitlistSection } from "./WaitlistSection";
 
-interface GuidePageProps {
-  guide: Guide;
+interface GuideShellProps {
+  guide: GuideMeta;
   intro: React.ReactNode;
-  related: Guide[];
   children: React.ReactNode;
 }
 
-export function GuidePage({ guide, intro, related, children }: GuidePageProps) {
+/** Breadcrumb, heading and waitlist shared by the list of guides and each guide. */
+export function GuideShell({ guide, intro, children }: GuideShellProps) {
   const url = `${SITE_URL}${guide.path}`;
+  const parents = [
+    { path: "/", label: "Home" },
+    ...(guide.path === GUIDE_INDEX.path ? [] : [GUIDE_INDEX]),
+  ];
 
   return (
     <>
@@ -32,10 +37,12 @@ export function GuidePage({ guide, intro, related, children }: GuidePageProps) {
           {
             "@type": "BreadcrumbList",
             "@id": `${url}#breadcrumb`,
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-              { "@type": "ListItem", position: 2, name: guide.label, item: url },
-            ],
+            itemListElement: [...parents, guide].map(({ path, label }, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: label,
+              item: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
+            })),
           },
         ]}
       />
@@ -43,15 +50,19 @@ export function GuidePage({ guide, intro, related, children }: GuidePageProps) {
       <article className="mx-auto w-full max-w-[820px] px-6 pt-12 pb-8 sm:px-8 sm:pt-16">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-2 text-[13.5px] text-[color:var(--color-muted)]">
-            <li>
-              <Link
-                href="/"
-                className="transition-colors hover:text-[color:var(--color-text)]"
-              >
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
+            {parents.map(({ path, label }) => (
+              <Fragment key={path}>
+                <li>
+                  <Link
+                    href={path}
+                    className="transition-colors hover:text-[color:var(--color-text)]"
+                  >
+                    {label}
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+              </Fragment>
+            ))}
             <li aria-current="page" className="text-[color:var(--color-text)]">
               {guide.label}
             </li>
@@ -65,22 +76,35 @@ export function GuidePage({ guide, intro, related, children }: GuidePageProps) {
           {intro}
         </p>
 
-        <div className="guide">
-          {children}
-
-          <h2>Read next</h2>
-          <ul>
-            {related.map(({ path, heading }) => (
-              <li key={path}>
-                <Link href={path}>{heading}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {children}
       </article>
 
       <WaitlistSection />
     </>
+  );
+}
+
+interface GuidePageProps extends GuideShellProps {
+  guide: Guide;
+  related: Guide[];
+}
+
+export function GuidePage({ guide, intro, related, children }: GuidePageProps) {
+  return (
+    <GuideShell guide={guide} intro={intro}>
+      <div className="guide">
+        {children}
+
+        <h2>Read next</h2>
+        <ul>
+          {related.map(({ path, heading }) => (
+            <li key={path}>
+              <Link href={path}>{heading}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </GuideShell>
   );
 }
 
