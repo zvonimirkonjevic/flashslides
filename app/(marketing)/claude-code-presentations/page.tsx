@@ -50,8 +50,9 @@ export default function ClaudeCodePresentationsPage() {
         <Link href="/presentation-mcp-server">MCP server</Link> that Claude Code
         calls for you. It builds the whole deck from your document, in your
         brand, and checks every slide for readable contrast and text that fits.
-        Good when you want a finished deck. It takes 10–30 minutes and you pay
-        per deck.
+        Good when you want a finished deck. You get it as HTML, PDF and an{" "}
+        <Link href="/powerpoint-presentations">editable PowerPoint file</Link>.
+        It takes 10–30 minutes and you pay per deck.
       </p>
 
       <h2>What to ask for</h2>

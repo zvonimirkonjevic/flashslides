@@ -1,4 +1,10 @@
-import { BRAND, DOCUMENTS, HTML_DECKS, MCP_SERVER } from "./guides";
+import {
+  BRAND,
+  DOCUMENTS,
+  HTML_DECKS,
+  MCP_SERVER,
+  POWERPOINT,
+} from "./guides";
 
 export interface FaqItem {
   q: string;
@@ -27,7 +33,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "What do I get?",
-    a: "deck.html, a single file that opens in your browser, with full screen (F) and a presenter view (P) with speaker notes, a timer and a separate audience window; deck.pdf at 1920×1080; and deck.pptx, an editable PowerPoint file you can keep working on. The HTML deck needs an internet connection to open.",
+    a: "deck.html, a single file that opens in your browser, with full screen (F) and a presenter view (P) with speaker notes, a timer and a separate audience window; deck.pdf at 1920×1080; and deck.pptx, a PowerPoint file with editable text and charts. The HTML deck needs an internet connection to open.",
     more: { path: HTML_DECKS.path, text: "How to present the HTML deck" },
   },
   {
@@ -40,7 +46,8 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Can I change a finished deck?",
-    a: "Yes. Tell your agent what to change, slide by slide, e.g. “Slide 3: shorten the headline”. An edit is a new job at the edit price, takes 10–30 minutes, and your original deck is kept. Edits use only facts already in your document: a change that needs a new fact is declined rather than made up, and you're told which. To add new images, start a new deck.",
+    a: "Yes. Tell your agent what to change, slide by slide, e.g. “Slide 3: shorten the headline”. An edit is a new job at the edit price, takes 10–30 minutes, and your original deck is kept. Edits use only facts already in your document: a change that needs a new fact is declined rather than made up, and you're told which. To add new images, start a new deck. Small fixes to text or charts you can make yourself in the PowerPoint file.",
+    more: { path: POWERPOINT.path, text: "When to edit the PowerPoint yourself" },
   },
   {
     q: "What can I send?",

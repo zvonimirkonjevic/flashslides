@@ -36,8 +36,10 @@ export default function PresentationMcpServerPage() {
           <strong>Download.</strong> <code>create_download</code> gives your
           agent a command that saves the finished files in your project,
           including the{" "}
-          <Link href="/html-presentations">interactive HTML deck</Link> and a
-          PDF.
+          <Link href="/html-presentations">interactive HTML deck</Link>, a PDF
+          and an{" "}
+          <Link href="/powerpoint-presentations">editable PowerPoint file</Link>
+          .
         </li>
       </ol>
 

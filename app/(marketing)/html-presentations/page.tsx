@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "../../_lib/site";
 import { GuidePage, GuideTable } from "../_components/GuidePage";
-import { BRAND, CLAUDE_CODE, DOCUMENTS, HTML_DECKS } from "../_lib/guides";
+import { BRAND, DOCUMENTS, HTML_DECKS, POWERPOINT } from "../_lib/guides";
 
 export const metadata = pageMetadata(HTML_DECKS);
 
@@ -9,7 +9,7 @@ export default function HtmlPresentationsPage() {
   return (
     <GuidePage
       guide={HTML_DECKS}
-      related={[DOCUMENTS, BRAND, CLAUDE_CODE]}
+      related={[POWERPOINT, DOCUMENTS, BRAND]}
       intro="Every Flashslides deck comes as deck.html: one file that opens in your browser, with full-screen slides, speaker notes and a timer. There is no app to install."
     >
       <h2>Keyboard shortcuts</h2>
@@ -52,15 +52,21 @@ export default function HtmlPresentationsPage() {
         pop-ups for the file and press <kbd>P</kbd> again.
       </p>
 
-      <h2>HTML or PDF?</h2>
+      <h2>HTML, PDF or PowerPoint?</h2>
       <GuideTable
         head={["You want to", "Use"]}
         rows={[
           ["Present live", "The HTML deck, for its notes, timer and full screen"],
           ["Email it or print it", "The PDF, at 1920×1080"],
           [
+            "Change the text or charts yourself",
+            <Link key="pptx" href="/powerpoint-presentations">
+              The PowerPoint file
+            </Link>,
+          ],
+          [
             "Present without internet",
-            "The PDF. The HTML deck needs a connection to open",
+            "The PDF or PowerPoint file. The HTML deck needs a connection to open",
           ],
         ]}
       />

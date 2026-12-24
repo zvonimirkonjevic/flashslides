@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "../../_lib/site";
 import { GuidePage } from "../_components/GuidePage";
-import { BRAND, CLAUDE_CODE, DOCUMENTS, HTML_DECKS } from "../_lib/guides";
+import { BRAND, CLAUDE_CODE, DOCUMENTS, POWERPOINT } from "../_lib/guides";
 
 export const metadata = pageMetadata(DOCUMENTS);
 
@@ -9,7 +9,7 @@ export default function DocumentToPresentationPage() {
   return (
     <GuidePage
       guide={DOCUMENTS}
-      related={[BRAND, CLAUDE_CODE, HTML_DECKS]}
+      related={[BRAND, CLAUDE_CODE, POWERPOINT]}
       intro="You already have the report, the strategy memo or the research notes. Your AI agent hands them to Flashslides, which builds a presentation where every number comes from what you sent."
     >
       <h2>This is not a file converter</h2>
@@ -60,8 +60,10 @@ export default function DocumentToPresentationPage() {
       <h2>What you get back</h2>
       <p>
         An <Link href="/html-presentations">interactive HTML deck</Link> with
-        speaker notes, and a PDF to send around, 10–30 minutes after you pay.
-        Every slide follows{" "}
+        speaker notes, an{" "}
+        <Link href="/powerpoint-presentations">editable PowerPoint file</Link>{" "}
+        and a PDF to send around, 10–30 minutes after you pay. Every slide
+        follows{" "}
         <Link href="/on-brand-presentations">your brand</Link>. If the build
         fails, you are not charged.
       </p>
