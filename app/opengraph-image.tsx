@@ -6,11 +6,12 @@ export const alt = "Flashslides — the slide engine built for agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function OpenGraphImage() {
-  const lockup = await readFile(
-    join(process.cwd(), "assets/flashslides-lockup-dark.svg"),
-    "base64",
-  );
+const lockup = await readFile(
+  join(process.cwd(), "assets/flashslides-lockup-dark.svg"),
+  "base64",
+);
+
+export default function OpenGraphImage() {
   return new ImageResponse(
     (
       <div
@@ -77,8 +78,8 @@ export default async function OpenGraphImage() {
               color: "#bac8e3",
             }}
           >
-            Turn any document into an on-brand deck: interactive HTML with
-            presenter mode, PDF and PPTX.
+            Turn any document into an on-brand presentation: interactive HTML
+            with presenter mode, PDF and PPTX.
           </div>
         </div>
 

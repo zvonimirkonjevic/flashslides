@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Literata } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "./_lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,30 +20,9 @@ const literata = Literata({
   axes: ["opsz"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://flashslides.ai";
-const TITLE = "flashslides — the slide engine built for agents";
-const DESCRIPTION =
-  "Turn any document into a designed, on-brand slide deck: interactive HTML with presenter mode, plus PDF and PPTX. An MCP server for AI agents, with a plugin for claude.ai and Claude Cowork.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "Flashslides",
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
+  title: SITE_NAME,
 };
 
 export const viewport: Viewport = {
@@ -68,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${literata.variable} h-full antialiased`}
     >

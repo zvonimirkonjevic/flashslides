@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://flashslides.ai";
+import { SITE_URL } from "./_lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {

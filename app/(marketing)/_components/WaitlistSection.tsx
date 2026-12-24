@@ -1,7 +1,8 @@
 import { Reveal } from "./Reveal";
 import { WaitlistForm } from "./WaitlistForm";
 
-export function WaitlistSection() {
+/** `page` is the section's number on the homepage, which counts to 04. */
+export function WaitlistSection({ page }: { page?: string }) {
   return (
     <section id="waitlist" aria-labelledby="waitlist-heading">
       <div className="mx-auto w-full max-w-[1200px] px-6 py-20 sm:px-8 sm:py-24">
@@ -16,11 +17,13 @@ export function WaitlistSection() {
                   Waitlist
                 </span>
               </span>
-              <span>
-                <span className="text-[color:var(--color-text)]">04</span>
-                <span className="mx-1.5 text-[color:var(--color-dim)]" aria-hidden="true">/</span>
-                04
-              </span>
+              {page && (
+                <span>
+                  <span className="text-[color:var(--color-text)]">{page}</span>
+                  <span className="mx-1.5 text-[color:var(--color-dim)]" aria-hidden="true">/</span>
+                  04
+                </span>
+              )}
             </div>
 
             <div className="flex flex-1 flex-col items-center justify-center gap-8 py-14 text-center sm:py-18 lg:py-0">
