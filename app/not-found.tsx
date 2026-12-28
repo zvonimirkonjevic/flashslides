@@ -4,37 +4,30 @@ import { WaitlistSection } from "./(marketing)/_components/WaitlistSection";
 import MarketingLayout from "./(marketing)/layout";
 
 export const metadata: Metadata = {
-  title: "Page not found | Flashslides",
-  description: "This page doesn't exist or has moved.",
+  title: "Not Found",
+  description: "The page you are looking for doesn't exist or has been moved.",
 };
-
-const LINK_CLASS =
-  "font-medium text-[color:var(--color-title)] underline underline-offset-4";
 
 /** Unmatched URLs only get the root layout, so the marketing layout is applied here. */
 export default function NotFound() {
   return (
     <MarketingLayout>
-      <section className="on-wash border-b border-[color:var(--color-rule-soft)] pt-14 pb-16 sm:pt-20 sm:pb-24">
-        <div
-          style={{ paddingInline: "var(--gutter-x)" }}
-          className="mx-auto max-w-[var(--container-main-padded)]"
+      <section className="on-wash flex min-h-[calc(100svh-64px)] lg:min-h-[calc(100svh-68px)] flex-col items-center justify-center px-6 py-16 text-center">
+        <p className="font-serif text-[56px] leading-none font-semibold tracking-[-0.03em] text-[color:var(--color-heading)]">
+          404
+        </p>
+        <h1 className="mt-7 font-serif text-[34px] leading-[1.15] font-medium tracking-[-0.025em] text-[color:var(--color-heading)]">
+          Page Not Found
+        </h1>
+        <p className="mt-4 max-w-[340px] text-[17px] leading-[1.55] text-balance text-[color:var(--color-muted)]">
+          The page you are looking for doesn&apos;t exist or has been moved
+        </p>
+        <Link
+          href="/"
+          className="btn-pill mt-5 inline-flex h-[46px] items-center justify-center whitespace-nowrap rounded-full px-5 text-[15px] font-medium"
         >
-          <h1 className="display max-w-[16ch] text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.03] text-[color:var(--color-heading)]">
-            Page not found
-          </h1>
-          <p className="mt-6 max-w-[54ch] text-pretty text-[16.5px] leading-[1.65] text-[color:var(--color-text-soft)] sm:text-[18px]">
-            This page doesn&apos;t exist or has moved. Go to the{" "}
-            <Link href="/" className={LINK_CLASS}>
-              homepage
-            </Link>{" "}
-            or{" "}
-            <Link href="/guides" className={LINK_CLASS}>
-              browse the guides
-            </Link>
-            .
-          </p>
-        </div>
+          Go back home
+        </Link>
       </section>
       <WaitlistSection />
     </MarketingLayout>
