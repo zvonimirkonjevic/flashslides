@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GUIDES } from "../_lib/guides";
+import { LEGAL_DOCS } from "../_lib/legal";
 import { FooterWordmark } from "./FooterWordmark";
 
 const COLUMNS = [
@@ -39,12 +40,12 @@ export function Footer() {
       </div>
 
       <div className="relative mx-auto w-full max-w-[var(--container-main)] pt-8 sm:pt-12">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-8 md:grid-cols-[1fr_auto_1fr]">
           {COLUMNS.map(({ title, links }) => (
             <nav
               key={title}
               aria-label={title}
-              className="last:col-span-2 sm:last:col-span-1"
+              className="last:col-span-2 sm:last:col-span-1 md:last:justify-self-end"
             >
               <div className="text-[14px] leading-5 font-medium text-[color:var(--color-text)]">
                 {title}
@@ -65,7 +66,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-2 text-[14px] text-[color:var(--color-muted)] sm:mt-16">
+        <div className="mt-12 grid items-center gap-x-6 gap-y-2 pb-2 text-[14px] text-[color:var(--color-muted)] sm:mt-16 lg:grid-cols-[1fr_auto_1fr]">
           <p>
             Crafted with 💙 for{" "}
             <span className="font-medium text-[color:var(--color-text)]">
@@ -73,7 +74,14 @@ export function Footer() {
             </span>
             .
           </p>
-          <p>© Flashslides. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-6">
+            {LEGAL_DOCS.map(({ path, label }) => (
+              <Link key={path} href={path} className={LINK}>
+                {label}
+              </Link>
+            ))}
+          </div>
+          <p className="lg:text-right">© Flashslides. All rights reserved.</p>
         </div>
       </div>
     </footer>
