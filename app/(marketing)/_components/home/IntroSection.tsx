@@ -51,7 +51,7 @@ export function IntroSection() {
             <FeatureCard
               key={card.title}
               {...card}
-              className={`min-h-[442px] lg:min-h-[496px] xl:min-h-[442px] ${surface}`}
+              className={`min-h-[442px] lg:min-h-[516px] xl:min-h-[442px] ${surface}`}
             />
           ))}
         </div>

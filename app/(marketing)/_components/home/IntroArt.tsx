@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUp, Check, Folder } from "lucide-react";
+import { Check, Folder } from "lucide-react";
 import { ClaudeMark, CodexMark, CursorMark } from "../AgentIcons";
 import { FLOAT, Slide, Stage } from "./FeatureArt";
 import { FileGlyph } from "./FileGlyph";
@@ -89,40 +89,35 @@ export function MergeArt() {
   );
 }
 
+/** The user's messages sit on the right, the agent's on the left. */
+const USER = "ml-auto rounded-2xl rounded-br-[5px] bg-[#cfddf8] text-[#0b1d3f]";
+const AGENT = `rounded-2xl rounded-bl-[5px] ${FLOAT}`;
+
 export function PromptArt() {
   return (
     <Scene>
-      <div className={`rounded-xl p-4 text-[14.5px] leading-[1.5] ${FLOAT}`}>
-        <p>
-          <span className="font-medium text-[#2a6af2]">/flashslides</span> Make a
-          10-slide deck, styled like isaraerospace.com
-        </p>
-        <div className="mt-4 flex items-center justify-between">
-          <span className="flex items-center gap-2 rounded-md bg-[#e8eefb] px-2.5 py-1.5 text-[12.5px]">
+      <div className="flex flex-col gap-2 text-[13.5px] leading-[1.5]">
+        <div className={`w-[88%] px-3.5 py-2.5 ${USER}`}>
+          <p>
+            <span className="font-medium text-[#1b4fcc]">/flashslides</span> Make
+            a 10-slide deck, styled like isaraerospace.com
+          </p>
+          <span className="mt-2 flex w-fit items-center gap-2 rounded-md bg-white/70 px-2.5 py-1.5 text-[12.5px]">
             <FileGlyph type="PDF" />
             Vehicle.pdf
           </span>
-          <span className="grid size-8 place-items-center rounded-full bg-[#0b1d3f] text-white">
-            <ArrowUp className="size-4" />
-          </span>
         </div>
-      </div>
-      <div className="mt-3 flex items-center justify-between text-[13.5px]">
-        <p className={`rounded-2xl rounded-bl-[5px] px-3.5 py-2 ${FLOAT}`}>
-          Which language?
-        </p>
-        <p className="rounded-2xl rounded-br-[5px] bg-[#cfddf8] px-3.5 py-2 text-[#0b1d3f]">
-          English
-        </p>
-      </div>
-      <div
-        className={`mt-3 flex items-center gap-3 rounded-xl p-2 text-[13.5px] font-medium ${FLOAT}`}
-      >
-        <span className="relative aspect-video h-11 overflow-clip rounded-[5px]">
-          <Image src="/features/spectrum-1.webp" alt="" fill sizes="80px" />
-        </span>
-        Deck ready
-        <Check className="mr-1.5 ml-auto size-4 shrink-0 text-black" />
+        <p className={`w-fit px-3.5 py-2 ${AGENT}`}>Which language?</p>
+        <p className={`w-fit px-3.5 py-2 ${USER}`}>English</p>
+        <div
+          className={`flex w-fit min-w-[78%] items-center gap-3 p-2 font-medium whitespace-nowrap ${AGENT}`}
+        >
+          <span className="relative aspect-video h-10 shrink-0 overflow-clip rounded-[9px]">
+            <Image src="/features/spectrum-1.webp" alt="" fill sizes="72px" />
+          </span>
+          Deck ready
+          <Check className="mr-1.5 ml-auto size-4 shrink-0 text-black" />
+        </div>
       </div>
     </Scene>
   );
