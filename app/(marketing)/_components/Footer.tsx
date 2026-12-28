@@ -65,13 +65,16 @@ export function Footer() {
           ))}
         </div>
 
-        <p className="mt-12 pb-2 text-[14px] text-[color:var(--color-muted)] sm:mt-16">
-          Crafted with 💙 for{" "}
-          <span className="font-medium text-[color:var(--color-text)]">
-            Flashslides
-          </span>
-          .
-        </p>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-2 text-[14px] text-[color:var(--color-muted)] sm:mt-16">
+          <p>
+            Crafted with 💙 for{" "}
+            <span className="font-medium text-[color:var(--color-text)]">
+              Flashslides
+            </span>
+            .
+          </p>
+          <p>© Flashslides. All rights reserved.</p>
+        </div>
       </div>
     </footer>
   );
