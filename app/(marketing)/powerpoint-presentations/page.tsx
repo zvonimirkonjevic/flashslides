@@ -10,7 +10,7 @@ export default function PowerPointPresentationsPage() {
     <GuidePage
       guide={POWERPOINT}
       related={[HTML_DECKS, DOCUMENTS, BRAND]}
-      intro="Every Flashslides deck comes as three files: PowerPoint, HTML and PDF. The PowerPoint file, deck.pptx, is the one to keep working on. You can edit its text and its charts."
+      intro="Every Flashslides deck comes as three files: PowerPoint, HTML and PDF. The PowerPoint file is the one to keep working on. You can edit its text and its charts."
     >
       <h2>What you can change</h2>
       <ul>

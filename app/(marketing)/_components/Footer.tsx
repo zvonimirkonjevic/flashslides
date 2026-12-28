@@ -1,77 +1,77 @@
 import Link from "next/link";
 import { GUIDES } from "../_lib/guides";
 import { FooterWordmark } from "./FooterWordmark";
-import { Logo } from "./Logo";
 
-const PRODUCT_LINKS = [
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#features", label: "Features" },
-  { href: "/#faq", label: "FAQ" },
+const COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { path: "/#how-it-works", label: "How it works" },
+      { path: "/#features", label: "Features" },
+      { path: "/integrations", label: "Integrations" },
+      { path: "/security", label: "Security" },
+      { path: "/pricing", label: "Pricing" },
+      { path: "/#faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Solutions",
+    links: [
+      { path: "/solutions#founders", label: "Founders & leadership" },
+      { path: "/solutions#engineering", label: "Product & engineering" },
+      { path: "/solutions#consulting", label: "Consulting & agencies" },
+      { path: "/solutions#research", label: "Research & analysts" },
+      { path: "/solutions", label: "All use cases" },
+    ],
+  },
+  { title: "Guides", links: GUIDES },
 ];
 
 const LINK =
-  "text-[14px] text-[color:var(--color-text-soft)] transition-colors hover:text-[color:var(--color-text)]";
+  "inline-flex min-h-9 items-center text-[14px] leading-5 transition-colors duration-200 hover:text-[color:var(--color-text)] sm:min-h-7";
 
 export function Footer() {
   return (
-    <footer className="isolate border-t border-[color:var(--color-rule-soft)]">
-      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-12 gap-x-6 gap-y-10 px-6 py-14 sm:px-8 sm:py-16">
-        <div className="col-span-12 flex flex-col gap-4 lg:col-span-6">
-          <Logo />
-          <p className="max-w-[38ch] text-[14px] leading-[1.6] text-[color:var(--color-muted)]">
-            An MCP server that turns documents into on-brand presentations in
-            HTML, PDF and PPTX.
-          </p>
-        </div>
-
-        <nav
-          aria-label="Product"
-          className="col-span-6 flex flex-col gap-4 md:col-span-4 lg:col-span-3"
-        >
-          <div className="caption">Product</div>
-          <ul className="flex flex-col gap-2.5">
-            {PRODUCT_LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href} className={LINK}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav
-          aria-label="Guides"
-          className="col-span-6 flex flex-col gap-4 md:col-span-4 lg:col-span-3"
-        >
-          <div className="caption">Guides</div>
-          <ul className="flex flex-col gap-2.5">
-            {GUIDES.map(({ path, label }) => (
-              <li key={path}>
-                <Link href={path} className={LINK}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+    // A full screen tall, plus the part tucked under the rounded section above and its hairline.
+    <footer className="on-navy on-footer isolate -mt-7 flex min-h-[calc(100svh+29px)] flex-col px-4 pt-14 pb-6 sm:-mt-10 sm:min-h-[calc(100svh+41px)] sm:px-6 sm:pt-20 lg:pt-[100px]">
+      <div className="my-auto">
+        <FooterWordmark />
       </div>
 
-      {/* Giant Illuminated Display Wordmark Stage */}
-      <FooterWordmark />
-
-      {/* Bottom Copyright / Colophon Bar */}
-      <div className="border-t border-[color:var(--color-rule-soft)]">
-        <div className="mx-auto flex w-full max-w-[1200px] items-center justify-end px-6 py-5 text-[13px] text-[color:var(--color-muted)] sm:px-8">
-          <span>
-            Crafted with{" "}
-            <span className="text-[color:var(--color-accent)]">💙</span> for{" "}
-            <span className="text-[color:var(--color-text)]">
-              Flashslides
-            </span>
-            .
-          </span>
+      <div className="relative mx-auto w-full max-w-[var(--container-main)] pt-8 sm:pt-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-8">
+          {COLUMNS.map(({ title, links }) => (
+            <nav
+              key={title}
+              aria-label={title}
+              className="last:col-span-2 sm:last:col-span-1"
+            >
+              <div className="text-[14px] leading-5 font-medium text-[color:var(--color-text)]">
+                {title}
+              </div>
+              <ul className="mt-3">
+                {links.map(({ path, label }) => (
+                  <li key={path}>
+                    <Link
+                      href={path}
+                      className={`${LINK} text-[color:var(--color-muted)]`}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
+
+        <p className="mt-12 pb-2 text-[14px] text-[color:var(--color-muted)] sm:mt-16">
+          Crafted with 💙 for{" "}
+          <span className="font-medium text-[color:var(--color-text)]">
+            Flashslides
+          </span>
+          .
+        </p>
       </div>
     </footer>
   );

@@ -1,64 +1,70 @@
 import { Reveal } from "./Reveal";
+import { Section } from "./Section";
 import { WaitlistForm } from "./WaitlistForm";
 
-/** `page` is the section's number on the homepage, which counts to 04. */
-export function WaitlistSection({ page }: { page?: string }) {
+/** Closing call to action: a centred form on blue that rises out of the page in a soft curve. */
+export function WaitlistSection() {
   return (
-    <section id="waitlist" aria-labelledby="waitlist-heading">
-      <div className="mx-auto w-full max-w-[1200px] px-6 py-20 sm:px-8 sm:py-24">
-        <Reveal>
-          <div className="brand-slide flex flex-col rounded-[22px] px-6 py-6 sm:rounded-[36px] sm:px-10 sm:py-8 lg:aspect-[16/9] lg:px-14 lg:py-11">
-            <div className="folio">
-              <span className="flex items-center gap-2.5">
-                <span className="slide-mark w-[13px]" aria-hidden="true" />
-                <span>
-                  <span className="text-[color:var(--color-text)]">flashslides</span>
-                  <span className="mx-2 text-[color:var(--color-dim)]" aria-hidden="true">·</span>
-                  Waitlist
-                </span>
-              </span>
-              {page && (
-                <span>
-                  <span className="text-[color:var(--color-text)]">{page}</span>
-                  <span className="mx-1.5 text-[color:var(--color-dim)]" aria-hidden="true">/</span>
-                  04
-                </span>
-              )}
-            </div>
+    <Section
+      id="waitlist"
+      headingId="waitlist-heading"
+      className="on-paper relative isolate"
+    >
+      <Backdrop />
 
-            <div className="flex flex-1 flex-col items-center justify-center gap-8 py-14 text-center sm:py-18 lg:py-0">
-              <div className="flex flex-col items-center gap-5">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/90">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 shrink-0 rounded-full bg-white"
-                  />
-                  Public release coming soon
-                </span>
-                <h2
-                  id="waitlist-heading"
-                  className="display max-w-[14ch] text-balance text-[42px] leading-[1] sm:text-[64px] lg:text-[84px]"
-                >
-                  Be first in line
-                  <span className="slide-mark stop" aria-hidden="true" />
-                  <span className="sr-only">.</span>
-                </h2>
-                <p className="max-w-[44ch] text-pretty text-[16px] leading-[1.55] text-white sm:text-[18px]">
-                  Leave your email and we&rsquo;ll let you know as soon as
-                  your agent can build its first deck with Flashslides.
-                </p>
-              </div>
+      <Reveal className="mx-auto w-full max-w-[640px] py-28 sm:py-44">
+        <h2
+          id="waitlist-heading"
+          className="display text-balance text-center text-[clamp(2.05rem,4vw,3.35rem)] leading-[1.07] text-[color:var(--color-heading)]"
+        >
+          Be first in line.{" "}
+          <span className="display-muted sm:block">
+            Join the Flashslides waitlist.
+          </span>
+        </h2>
 
-              <WaitlistForm />
-            </div>
+        <div className="mt-9 sm:mt-11">
+          <WaitlistForm />
+        </div>
+      </Reveal>
+    </Section>
+  );
+}
 
-            <div className="caption flex items-center justify-between">
-              <span>HTML · PDF · PPTX</span>
-              <span>1920 × 1080</span>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+/** A very large ellipse with a feathered edge, so only its curved top shows. */
+const HORIZON =
+  "radial-gradient(150% 2000px at 50% 2030px, #000 86%, #000000f5 87.5%, #000000de 89%, #000000bd 90.5%, #00000080 93%, #00000057 94.5%, #00000024 97.5%, transparent)";
+
+const ARCS = [0, 1, 2, 3, 4, 5, 6];
+
+function Backdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 -z-10 overflow-hidden"
+      style={{
+        background: "linear-gradient(180deg, #cfddf8 30%, #7aa6ff)",
+        maskImage: HORIZON,
+        WebkitMaskImage: HORIZON,
+      }}
+    >
+      <svg
+        viewBox="0 0 1440 720"
+        preserveAspectRatio="xMidYMax slice"
+        fill="none"
+        className="absolute inset-0 size-full"
+      >
+        {ARCS.map((i) => (
+          <path
+            key={i}
+            d={`M${640 + i * 130} 720C${660 + i * 130} ${520 - i * 6} ${800 + i * 120} ${360 - i * 4} ${1120 + i * 100} 180`}
+            stroke="#fff"
+            strokeOpacity={0.75}
+            strokeWidth={1.5}
+            strokeDasharray="5 6"
+          />
+        ))}
+      </svg>
+    </div>
   );
 }

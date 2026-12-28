@@ -10,7 +10,7 @@ export default function HtmlPresentationsPage() {
     <GuidePage
       guide={HTML_DECKS}
       related={[POWERPOINT, DOCUMENTS, BRAND]}
-      intro="Every Flashslides deck comes as deck.html: one file that opens in your browser, with full-screen slides, speaker notes and a timer. There is no app to install."
+      intro="Every Flashslides deck comes as HTML: one file that opens in your browser, with full-screen slides, speaker notes and a timer. There is no app to install."
     >
       <h2>Keyboard shortcuts</h2>
       <GuideTable

@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://flashslides.ai";
 export const SITE_NAME = "Flashslides";
+export const MCP_URL = "https://mcp.flashslides.ai/mcp";
+export const AGENT_PROMPT = `Connect yourself to the Flashslides MCP server. It is a remote server over streamable HTTP, named "flashslides", at ${MCP_URL}. Add it so it works in every project, and tell me if I need to restart you.
+
+Once you are connected, ask me which files the deck should be based on, how many slides I want, in which language, and which brand to follow. Then combine my files into one source.md and build the deck with Flashslides.`;
 
 const SHARE_IMAGE = {
   url: "/opengraph-image",

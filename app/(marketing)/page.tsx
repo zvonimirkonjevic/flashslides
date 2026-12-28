@@ -1,10 +1,15 @@
 import { pageMetadata, SITE_NAME, SITE_URL } from "../_lib/site";
+import { AgentsSection } from "./_components/AgentsSection";
+import { BrandBanner } from "./_components/BrandBanner";
+import { DeckGallery } from "./_components/DeckGallery";
 import { FaqSection } from "./_components/FaqSection";
 import { FeaturesSection } from "./_components/FeaturesSection";
+import { FilesSection } from "./_components/FilesSection";
 import { Hero } from "./_components/Hero";
 import { HowItWorks } from "./_components/HowItWorks";
+import { IntroSection } from "./_components/IntroSection";
 import { JsonLd } from "./_components/JsonLd";
-import { SupportSection } from "./_components/SupportSection";
+import { LayersSection } from "./_components/LayersSection";
 import { WaitlistSection } from "./_components/WaitlistSection";
 import { FAQ_ITEMS } from "./_lib/faq";
 
@@ -61,11 +66,16 @@ export default function Home() {
     <>
       <JsonLd graph={STRUCTURED_DATA} />
       <Hero />
+      <IntroSection />
       <HowItWorks />
+      <LayersSection />
+      <BrandBanner />
       <FeaturesSection />
+      <DeckGallery />
+      <FilesSection />
+      <AgentsSection />
       <FaqSection />
-      <WaitlistSection page="04" />
-      <SupportSection />
+      <WaitlistSection />
     </>
   );
 }

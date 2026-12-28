@@ -75,7 +75,7 @@ export const AGENTS = [
 
 export function AgentInlineStrip() {
   return (
-    <span className="inline-flex max-w-full flex-wrap items-center gap-x-3.5 gap-y-2 normal-case tracking-normal text-[color:var(--color-text)]">
+    <span className="inline-flex max-w-full flex-wrap items-center gap-x-3.5 gap-y-2 normal-case tracking-normal text-black">
       {/* Phones show five marks so the strip stays on one line; "···" stands for the rest. */}
       {AGENTS.map(({ name, Icon }, i) => (
         <span key={name} title={name} className={i < 5 ? "flex" : "hidden sm:flex"}>
@@ -84,7 +84,7 @@ export function AgentInlineStrip() {
       ))}
       <span
         title="Any agent that can run shell commands, plus claude.ai and Claude Cowork"
-        className="font-mono text-[13px] leading-none tracking-[0.12em] text-[color:var(--color-muted)]"
+        className="font-mono text-[13px] leading-none tracking-[0.12em] text-[color:var(--color-text-soft)]"
       >
         ···
       </span>

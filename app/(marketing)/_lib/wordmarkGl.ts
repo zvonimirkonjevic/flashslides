@@ -1,12 +1,36 @@
-interface GlyphSpec {
-  char: string;
-  x: number;
-  baseline: number;
+export interface WordmarkVectorSpec {
+  viewY: number;
+  viewW: number;
+  slidesX: number;
+  flashD: string;
+  slidesD: string;
+  markD: string;
+  markX: number;
+  markY: number;
+  markScale: number;
 }
 
 interface RasterLayout {
-  font: string;
-  glyphs: GlyphSpec[];
+  offsetX: number;
+  offsetY: number;
+  unitPx: number;
+  viewY: number;
+  slidesX: number;
+  flashPath: Path2D;
+  slidesPath: Path2D;
+  width: number;
+  height: number;
+}
+
+interface MarkRasterLayout {
+  offsetX: number;
+  offsetY: number;
+  unitPx: number;
+  viewY: number;
+  markX: number;
+  markY: number;
+  markScale: number;
+  markPath: Path2D;
   width: number;
   height: number;
 }
@@ -36,6 +60,7 @@ uniform sampler2D uGlyphs;
 uniform sampler2D uField;
 uniform vec2 uSize;
 uniform vec2 uLamp;
+uniform vec2 uLampBase;
 uniform vec2 uLampExtent;
 uniform float uEm;
 uniform float uTime;
@@ -175,10 +200,12 @@ float sampleField(vec2 p) {
   return texture(uField, p / uSize).r;
 }
 
+float sampleLampField(vec2 p) {
+  return texture(uField, p / uSize).g;
+}
+
 float lampSdf(vec2 p) {
-  float r = uLampExtent.y * 0.4;
-  vec2 d = abs(p - uLamp) - uLampExtent + r;
-  return length(max(d, vec2(0.0))) + min(max(d.x, d.y), 0.0) - r;
+  return sampleLampField(p - (uLamp - uLampBase));
 }
 
 float traceVisibility(vec2 p) {
@@ -219,11 +246,11 @@ void main() {
   float glyph = texture(uGlyphs, vUv).r;
 
   float q = max(lampSdf(h), 0.0) / em;
-  float wideFalloff = exp(-q * 2.4);
-  float coreFalloff = exp(-q * q * 14.0);
+  float wideFalloff = exp(-q * 2.3);
+  float coreFalloff = exp(-q * q * 18.0);
 
   float edgeDist = min(min(h.x, uSize.x - h.x), min(h.y, uSize.y - h.y));
-  float mask = smoothstep(0.0, 0.4 * em, edgeDist) * (1.0 - smoothstep(2.2, 3.0, q)) * intensity;
+  float mask = smoothstep(0.0, 0.4 * em, edgeDist) * (1.0 - smoothstep(2.5, 3.4, q)) * intensity;
 
   if (glyph <= 0.0 && mask <= 0.0) {
     fragColor = vec4(0.0);
@@ -274,15 +301,15 @@ void main() {
 
   vec2 toLamp = normalize(uLamp - h);
   float facing = max(dot(normal, toLamp), 0.0);
-  float rimAtten = exp(-q * 1.5) * vis * intensity;
+  float rimAtten = exp(-q * 1.35) * vis * intensity;
   float specRim = pow(facing, 1.5) * (1.0 - smoothstep(0.0, rimNarrow, insideDepth)) * rimAtten;
   float softRim = facing * (1.0 - smoothstep(0.0, rimWide, insideDepth)) * rimAtten * 0.3;
-  float proximity = exp(-q * 1.3) * intensity;
+  float proximity = exp(-q * 1.15) * intensity;
 
   vec3 inkCol = uInk;
   if (uDark > 0.5) {
-    inkCol = mix(inkCol * mix(1.0, 0.4, intensity), ICE, proximity * 0.9);
-    inkCol = min(inkCol + HOT * (specRim * 0.9 + softRim), vec3(1.0));
+    inkCol = mix(inkCol * mix(1.0, 0.44, intensity), ICE, proximity * 0.92);
+    inkCol = min(inkCol + HOT * (specRim * 0.95 + softRim), vec3(1.0));
   } else {
     inkCol = mix(inkCol, TINT, proximity * 0.7);
     inkCol = mix(inkCol, mix(COBALT, HOT, specRim), clamp((specRim + softRim) * 1.5, 0.0, 1.0));
@@ -357,11 +384,51 @@ function edt2d(
   }
 }
 
+function boxBlur1d(
+  src: Float64Array,
+  dst: Float64Array,
+  width: number,
+  height: number,
+  radius: number,
+  horizontal: boolean,
+) {
+  const inv = 1 / (2 * radius + 1);
+  if (horizontal) {
+    for (let y = 0; y < height; y++) {
+      const row = y * width;
+      let acc = src[row] * (radius + 1);
+      for (let x = 1; x <= radius; x++) {
+        acc += src[row + Math.min(x, width - 1)];
+      }
+      for (let x = 0; x < width; x++) {
+        dst[row + x] = acc * inv;
+        const outIdx = Math.max(x - radius, 0);
+        const inIdx = Math.min(x + radius + 1, width - 1);
+        acc += src[row + inIdx] - src[row + outIdx];
+      }
+    }
+  } else {
+    for (let x = 0; x < width; x++) {
+      let acc = src[x] * (radius + 1);
+      for (let y = 1; y <= radius; y++) {
+        acc += src[Math.min(y, height - 1) * width + x];
+      }
+      for (let y = 0; y < height; y++) {
+        dst[y * width + x] = acc * inv;
+        const outIdx = Math.max(y - radius, 0);
+        const inIdx = Math.min(y + radius + 1, height - 1);
+        acc += src[inIdx * width + x] - src[outIdx * width + x];
+      }
+    }
+  }
+}
+
 function computeSdfHalfFloat(
   alpha: Uint8Array,
   width: number,
   height: number,
   pixelScale: number,
+  smoothRadius = 0,
 ): Uint16Array {
   const count = width * height;
   const outer = new Float64Array(count);
@@ -388,11 +455,24 @@ function computeSdfHalfFloat(
   edt2d(outer, width, height, f, v, z);
   edt2d(inner, width, height, f, v, z);
 
+  const distGrid = outer;
+  for (let i = 0; i < count; i++) {
+    distGrid[i] =
+      Math.min(4096, Math.max(-4096, Math.sqrt(outer[i]) - Math.sqrt(inner[i]))) *
+      pixelScale;
+  }
+
+  if (smoothRadius > 0) {
+    const tmp = inner;
+    for (let pass = 0; pass < 3; pass++) {
+      boxBlur1d(distGrid, tmp, width, height, smoothRadius, true);
+      boxBlur1d(tmp, distGrid, width, height, smoothRadius, false);
+    }
+  }
+
   const half = new Uint16Array(count);
   for (let i = 0; i < count; i++) {
-    const dist = Math.sqrt(outer[i]) - Math.sqrt(inner[i]);
-    const clamped = Math.min(4096, Math.max(-4096, dist)) * pixelScale;
-    half[i] = floatToHalf(clamped);
+    half[i] = floatToHalf(distGrid[i]);
   }
   return half;
 }
@@ -405,15 +485,62 @@ function rasterizeGlyphs(
 ): Uint8Array {
   ctx.canvas.width = width;
   ctx.canvas.height = height;
-  ctx.setTransform(width / layout.width, 0, 0, height / layout.height, 0, 0);
-  ctx.clearRect(0, 0, layout.width, layout.height);
-  ctx.font = layout.font;
-  ctx.textBaseline = "alphabetic";
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, width, height);
   ctx.fillStyle = "#000";
 
-  for (const glyph of layout.glyphs) {
-    ctx.fillText(glyph.char, glyph.x, glyph.baseline);
+  const sx = width / layout.width;
+  const sy = height / layout.height;
+  const u = layout.unitPx;
+  const baseY = sy * (layout.offsetY - layout.viewY * u);
+
+  ctx.setTransform(sx * u, 0, 0, sy * u, sx * layout.offsetX, baseY);
+  ctx.fill(layout.flashPath);
+
+  ctx.setTransform(
+    sx * u,
+    0,
+    0,
+    sy * u,
+    sx * (layout.offsetX + layout.slidesX * u),
+    baseY,
+  );
+  ctx.fill(layout.slidesPath);
+
+  const data = ctx.getImageData(0, 0, width, height).data;
+  const alpha = new Uint8Array(width * height);
+  for (let i = 0; i < alpha.length; i++) {
+    alpha[i] = data[i * 4 + 3];
   }
+  return alpha;
+}
+
+function rasterizeMark(
+  ctx: CanvasRenderingContext2D,
+  layout: MarkRasterLayout,
+  width: number,
+  height: number,
+): Uint8Array {
+  ctx.canvas.width = width;
+  ctx.canvas.height = height;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = "#000";
+
+  const sx = width / layout.width;
+  const sy = height / layout.height;
+  const u = layout.unitPx;
+  const s = u * layout.markScale;
+
+  ctx.setTransform(
+    sx * s,
+    0,
+    0,
+    sy * s,
+    sx * (layout.offsetX + layout.markX * u),
+    sy * (layout.offsetY + (layout.markY - layout.viewY) * u),
+  );
+  ctx.fill(layout.markPath);
 
   const data = ctx.getImageData(0, 0, width, height).data;
   const alpha = new Uint8Array(width * height);
@@ -493,8 +620,9 @@ const LAMP_FOLLOW_RATE = 3.7;
 export function mountWordmarkGl(
   stage: HTMLDivElement,
   canvas: HTMLCanvasElement,
-  span: HTMLSpanElement,
-  mark: HTMLSpanElement,
+  svg: SVGSVGElement,
+  mark: SVGGElement,
+  spec: WordmarkVectorSpec,
 ): () => void {
   const gl = canvas.getContext("webgl2", {
     alpha: true,
@@ -531,6 +659,7 @@ export function mountWordmarkGl(
     field: gl.getUniformLocation(prog, "uField"),
     size: gl.getUniformLocation(prog, "uSize"),
     lamp: gl.getUniformLocation(prog, "uLamp"),
+    lampBase: gl.getUniformLocation(prog, "uLampBase"),
     lampExtent: gl.getUniformLocation(prog, "uLampExtent"),
     em: gl.getUniformLocation(prog, "uEm"),
     time: gl.getUniformLocation(prog, "uTime"),
@@ -604,6 +733,7 @@ export function mountWordmarkGl(
       lampBase.x + lampOffset.x,
       lampBase.y + lampOffset.y,
     );
+    gl.uniform2f(loc.lampBase, lampBase.x, lampBase.y);
     gl.uniform2f(loc.lampExtent, lampExtent.x, lampExtent.y);
     gl.uniform1f(loc.em, emPx);
     gl.uniform1f(loc.time, 40 + elapsed);
@@ -685,6 +815,10 @@ export function mountWordmarkGl(
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   };
 
+  const flashPath = new Path2D(spec.flashD);
+  const slidesPath = new Path2D(spec.slidesD);
+  const markPath = new Path2D(spec.markD);
+
   const rebuild = () => {
     if (disposed || contextLost || !program || !vao) return;
 
@@ -692,33 +826,11 @@ export function mountWordmarkGl(
     cachedRect = canvasRect;
     if (canvasRect.width < 4 || canvasRect.height < 4) return;
 
-    const spanStyle = getComputedStyle(span);
-    emPx = Number.parseFloat(spanStyle.fontSize) || 1;
-    const font = `${spanStyle.fontStyle} ${spanStyle.fontWeight} ${emPx}px ${spanStyle.fontFamily}`;
+    const svgRect = svg.getBoundingClientRect();
+    if (svgRect.width < 4 || svgRect.height < 4) return;
 
-    rasterCtx.font = font;
-    const metrics = rasterCtx.measureText("x");
-    const ascent = Number.isFinite(metrics.fontBoundingBoxAscent)
-      ? metrics.fontBoundingBoxAscent
-      : metrics.actualBoundingBoxAscent || emPx * 0.78;
-
-    const range = document.createRange();
-    const glyphs: GlyphSpec[] = [];
-
-    for (const node of span.childNodes) {
-      if (node.nodeType !== Node.TEXT_NODE) continue;
-      const text = node.textContent ?? "";
-      for (let i = 0; i < text.length; i++) {
-        range.setStart(node, i);
-        range.setEnd(node, i + 1);
-        const r = range.getBoundingClientRect();
-        glyphs.push({
-          char: text[i],
-          x: r.left - canvasRect.left,
-          baseline: r.top - canvasRect.top + ascent,
-        });
-      }
-    }
+    const unitPx = svgRect.width / spec.viewW;
+    emPx = Math.max(1, 225 * unitPx);
 
     const markRect = mark.getBoundingClientRect();
     lampBase.x = markRect.left - canvasRect.left + markRect.width / 2;
@@ -741,8 +853,13 @@ export function mountWordmarkGl(
     canvas.height = texH;
 
     const layout: RasterLayout = {
-      font,
-      glyphs,
+      offsetX: svgRect.left - canvasRect.left,
+      offsetY: svgRect.top - canvasRect.top,
+      unitPx,
+      viewY: spec.viewY,
+      slidesX: spec.slidesX,
+      flashPath,
+      slidesPath,
       width: sizeW,
       height: sizeH,
     };
@@ -755,6 +872,35 @@ export function mountWordmarkGl(
       fieldH,
       sizeW / fieldW,
     );
+
+    const markLayout: MarkRasterLayout = {
+      offsetX: svgRect.left - canvasRect.left,
+      offsetY: svgRect.top - canvasRect.top,
+      unitPx,
+      viewY: spec.viewY,
+      markX: spec.markX,
+      markY: spec.markY,
+      markScale: spec.markScale,
+      markPath,
+      width: sizeW,
+      height: sizeH,
+    };
+    const pixelScale = sizeW / fieldW;
+    const lampSmoothRadius = Math.max(2, Math.round((0.042 * emPx) / pixelScale));
+    const markFieldAlpha = rasterizeMark(rasterCtx, markLayout, fieldW, fieldH);
+    const markSdfHalf = computeSdfHalfFloat(
+      markFieldAlpha,
+      fieldW,
+      fieldH,
+      pixelScale,
+      lampSmoothRadius,
+    );
+
+    const combinedFieldHalf = new Uint16Array(fieldW * fieldH * 2);
+    for (let i = 0; i < sdfHalf.length; i++) {
+      combinedFieldHalf[i * 2] = sdfHalf[i];
+      combinedFieldHalf[i * 2 + 1] = markSdfHalf[i];
+    }
 
     const nextGlyphTex = gl.createTexture();
     const nextFieldTex = gl.createTexture();
@@ -785,13 +931,13 @@ export function mountWordmarkGl(
     gl.texImage2D(
       gl.TEXTURE_2D,
       0,
-      gl.R16F,
+      gl.RG16F,
       fieldW,
       fieldH,
       0,
-      gl.RED,
+      gl.RG,
       gl.HALF_FLOAT,
-      sdfHalf,
+      combinedFieldHalf,
     );
 
     if (gl.getError() !== gl.NO_ERROR) {

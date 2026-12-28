@@ -1,54 +1,65 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 function focusOnMount(el: HTMLParagraphElement | null) {
   el?.focus({ preventScroll: true });
 }
 
-/* Placeholder: confirms the signup in the browser only. The email is not sent
-   or saved anywhere until `action` calls a real backend. */
+/* Placeholder: confirms the signup in the browser only. Nothing is sent or
+   saved anywhere until `action` calls a real backend. */
 export function WaitlistForm() {
   const [joined, setJoined] = useState(false);
 
   return (
-    <div className="flex min-h-[108px] w-full max-w-[460px] items-center justify-center sm:min-h-12">
-      {joined ? (
-        <p
-          ref={focusOnMount}
-          tabIndex={-1}
-          className="flex items-center gap-2.5 text-[16px] font-medium text-white outline-none sm:text-[18px]"
-        >
-          <Check aria-hidden="true" className="size-5 shrink-0" />
-          You&rsquo;re on the list. Talk soon.
-        </p>
-      ) : (
-        <form
-          action={() => setJoined(true)}
-          className="flex w-full flex-col gap-3 sm:flex-row"
-        >
-          <label htmlFor="waitlist-email" className="sr-only">
-            Email address
-          </label>
+    <div className="relative">
+      {/* Stays in place once joined, so the page below doesn't jump. */}
+      <form
+        action={() => setJoined(true)}
+        inert={joined}
+        className={joined ? "invisible" : undefined}
+      >
+        <label className="block cursor-text rounded-xl border border-[color:var(--color-rule)] bg-white px-5 py-[5px] transition-colors duration-200 focus-within:border-[color:var(--color-text)] hover:border-[color:var(--color-border-hover)] focus-within:hover:border-[color:var(--color-text)] sm:px-6">
+          <span className="block text-[12px] leading-4 text-[color:var(--color-muted)]">
+            Email
+          </span>
           <input
-            id="waitlist-email"
             name="email"
             type="email"
             required
             maxLength={254}
             autoComplete="email"
-            placeholder="you@company.com"
-            className="h-12 w-full min-w-0 rounded-full border border-white/60 bg-[#0b1d3f]/35 px-5 text-[16px] text-white placeholder:text-white/80 sm:flex-1"
+            placeholder="Enter your email"
+            className="block h-6 w-full min-w-0 bg-transparent text-[16px] text-[color:var(--color-text)] outline-none placeholder:text-[color:var(--color-muted)]"
           />
-          <button
-            type="submit"
-            className="btn-paper inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[14.5px] font-medium"
-          >
-            Join the waitlist
-            <ArrowRight aria-hidden="true" className="btn-arrow -mr-0.5 size-4 opacity-70" />
-          </button>
-        </form>
+        </label>
+
+        <button
+          type="submit"
+          className="btn-pill mt-3 flex h-13 w-full cursor-pointer items-center justify-center rounded-xl text-[16px] font-medium"
+        >
+          Join the waitlist
+        </button>
+
+        <p className="mt-5 text-balance text-center text-[14px] leading-[1.5] text-[color:var(--color-text-soft)]">
+          Flashslides is coming soon. We&rsquo;ll email you as soon as your agent
+          can build its first deck.
+        </p>
+      </form>
+
+      {joined && (
+        <p
+          ref={focusOnMount}
+          tabIndex={-1}
+          className="absolute inset-x-0 top-0 flex items-center justify-center gap-2.5 rounded-xl bg-white px-6 py-3 text-[16px] font-medium text-[color:var(--color-text)] outline-none"
+        >
+          <Check
+            aria-hidden="true"
+            className="size-5 shrink-0 text-black"
+          />
+          You&rsquo;re on the list. Talk soon.
+        </p>
       )}
     </div>
   );

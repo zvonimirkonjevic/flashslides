@@ -44,8 +44,8 @@ export default function OpenGraphImage() {
           <img
             src={`data:image/svg+xml;base64,${lockup}`}
             alt=""
-            width={200}
-            height={52}
+            width={224}
+            height={28}
           />
           <span>MCP SERVER · CLAUDE PLUGIN</span>
         </div>

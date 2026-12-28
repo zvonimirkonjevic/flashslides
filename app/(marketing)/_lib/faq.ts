@@ -33,7 +33,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "What do I get?",
-    a: "deck.html, a single file that opens in your browser, with full screen (F) and a presenter view (P) with speaker notes, a timer and a separate audience window; deck.pdf at 1920×1080; and deck.pptx, a PowerPoint file with editable text and charts. The HTML deck needs an internet connection to open.",
+    a: "An HTML deck, a single file that opens in your browser, with full screen (F) and a presenter view (P) with speaker notes, a timer and a separate audience window; a PDF at 1920×1080; and a PowerPoint file with editable text and charts. The HTML deck needs an internet connection to open.",
     more: { path: HTML_DECKS.path, text: "How to present the HTML deck" },
   },
   {
@@ -60,6 +60,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "How do I get started?",
-    a: "The public release is coming soon. Once it's live, you add the MCP server to your agent (or the Flashslides plugin in claude.ai or Claude Cowork) and ask it for a deck; it asks for anything missing, uploads your document and shows you the checkout link.",
+    a: "The public release is coming soon. Once it's live, you add the MCP server to your agent (or the Flashslides plugin in claude.ai or Claude Cowork) and ask it for a deck; it asks for anything missing, sends your files to Flashslides as one source.md and shows you the checkout link.",
   },
 ];
