@@ -3,7 +3,11 @@ import { Header } from "./_components/Header";
 import { PageTransition } from "./_components/PageTransition";
 import { SmoothScroll } from "./_components/SmoothScroll";
 
-export default function MarketingLayout({ children }: LayoutProps<"/">) {
+export default function MarketingLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div className="fs-landing relative flex flex-1 flex-col overflow-x-clip">
       <SmoothScroll />
