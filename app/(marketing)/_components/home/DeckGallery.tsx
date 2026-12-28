@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { Reveal } from "./Reveal";
-import { SlideThumb } from "./SlideThumb";
+import { Reveal } from "../Reveal";
+import { SlideThumb } from "../SlideThumb";
 
 /** Real decks Flashslides built, with the slides shown from each. */
 const DECKS = [

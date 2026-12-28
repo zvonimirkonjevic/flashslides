@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MM_QUERIES } from "../_lib/gsap";
+import { MM_QUERIES } from "../../_lib/gsap";
 
 const VERTEX = `
 attribute vec2 p;

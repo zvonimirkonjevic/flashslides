@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Play, X } from "lucide-react";
-import { gsap, MM_QUERIES, useGSAP } from "../_lib/gsap";
+import { gsap, MM_QUERIES, useGSAP } from "../../_lib/gsap";
 import { HeroBackdrop } from "./HeroBackdrop";
-import { LogoMark } from "./Logo";
+import { LogoMark } from "../Logo";
 
 /** A silent film of the product in the hero. The button opens the full tour. */
 export function ProductTour() {

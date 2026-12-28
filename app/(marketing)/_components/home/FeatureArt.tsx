@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUp, Check } from "lucide-react";
 import { FileGlyph } from "./FileGlyph";
-import { LogoTile } from "./Logo";
+import { LogoTile } from "../Logo";
 
 export const FLOAT = "bg-white text-[#0b1d3f] shadow-[var(--shadow-window)]";
 

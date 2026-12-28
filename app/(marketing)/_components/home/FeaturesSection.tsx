@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { EASE_OUT, gsap, MM_QUERIES, useGSAP } from "../_lib/gsap";
+import { EASE_OUT, gsap, MM_QUERIES, useGSAP } from "../../_lib/gsap";
 import { PillLink } from "./Buttons";
 import {
   ChargeArt,
@@ -13,7 +13,7 @@ import {
   LanguagesArt,
 } from "./FeatureArt";
 import { FeatureCard } from "./FeatureCard";
-import { Section, SectionHeading } from "./Section";
+import { Section, SectionHeading } from "../Section";
 
 const SKY = "on-sky";
 const MIST = "on-mist";

@@ -1,15 +1,15 @@
 import { pageMetadata, SITE_NAME, SITE_URL } from "../_lib/site";
-import { AgentsSection } from "./_components/AgentsSection";
-import { BrandBanner } from "./_components/BrandBanner";
-import { DeckGallery } from "./_components/DeckGallery";
-import { FaqSection } from "./_components/FaqSection";
-import { FeaturesSection } from "./_components/FeaturesSection";
-import { FilesSection } from "./_components/FilesSection";
-import { Hero } from "./_components/Hero";
-import { HowItWorks } from "./_components/HowItWorks";
-import { IntroSection } from "./_components/IntroSection";
+import { AgentsSection } from "./_components/home/AgentsSection";
+import { BrandBanner } from "./_components/home/BrandBanner";
+import { DeckGallery } from "./_components/home/DeckGallery";
+import { FaqSection } from "./_components/home/FaqSection";
+import { FeaturesSection } from "./_components/home/FeaturesSection";
+import { FilesSection } from "./_components/home/FilesSection";
+import { Hero } from "./_components/home/Hero";
+import { HowItWorks } from "./_components/home/HowItWorks";
+import { IntroSection } from "./_components/home/IntroSection";
 import { JsonLd } from "./_components/JsonLd";
-import { LayersSection } from "./_components/LayersSection";
+import { LayersSection } from "./_components/home/LayersSection";
 import { WaitlistSection } from "./_components/WaitlistSection";
 import { FAQ_ITEMS } from "./_lib/faq";
 

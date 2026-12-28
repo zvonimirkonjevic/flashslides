@@ -1,9 +1,9 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { gsap } from "../_lib/gsap";
-import { useLoopedScene } from "../_lib/useLoopedScene";
-import { SlideThumb } from "./SlideThumb";
+import { gsap } from "../../_lib/gsap";
+import { useLoopedScene } from "../../_lib/useLoopedScene";
+import { SlideThumb } from "../SlideThumb";
 
 /** The first slides of a real deck, with the speaker notes it came with. */
 const SLIDES = [

@@ -2,10 +2,10 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { EASE_OUT, gsap, MM_QUERIES, useGSAP } from "../_lib/gsap";
+import { EASE_OUT, gsap, MM_QUERIES, useGSAP } from "../../_lib/gsap";
 import { AppWindow } from "./AppWindow";
-import { Section, SectionHeading } from "./Section";
-import { SlideThumb } from "./SlideThumb";
+import { Section, SectionHeading } from "../Section";
+import { SlideThumb } from "../SlideThumb";
 
 /** Real websites, and decks Flashslides built from them. */
 const BRANDS = [

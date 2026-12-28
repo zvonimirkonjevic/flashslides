@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import { Plus } from "lucide-react";
-import { gsap, MM_QUERIES, ScrollTrigger, useGSAP } from "../_lib/gsap";
+import { gsap, MM_QUERIES, ScrollTrigger, useGSAP } from "../../_lib/gsap";
 import { LayerStack } from "./LayerStack";
-import { smoothScrollTo } from "./SmoothScroll";
+import { smoothScrollTo } from "../SmoothScroll";
 
 /** Bottom to top, in the order the stack is built. */
 const LAYERS = [

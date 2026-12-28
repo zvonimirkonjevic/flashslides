@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import { FAQ_ITEMS } from "../_lib/faq";
-import { Reveal } from "./Reveal";
-import { Section } from "./Section";
+import { FAQ_ITEMS } from "../../_lib/faq";
+import { Reveal } from "../Reveal";
+import { Section } from "../Section";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);

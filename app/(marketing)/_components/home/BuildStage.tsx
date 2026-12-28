@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { gsap } from "../_lib/gsap";
-import { useLoopedScene } from "../_lib/useLoopedScene";
-import { ClaudeMark, CodexMark, CursorMark } from "./AgentIcons";
+import { gsap } from "../../_lib/gsap";
+import { useLoopedScene } from "../../_lib/useLoopedScene";
+import { ClaudeMark, CodexMark, CursorMark } from "../AgentIcons";
 import { FileGlyph } from "./FileGlyph";
 
 /** Heights of the card in each state. The markup below is laid out to match. */

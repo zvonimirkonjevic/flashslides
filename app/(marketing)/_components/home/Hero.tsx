@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { EASE_OUT, gsap, MM_QUERIES, useGSAP } from "../_lib/gsap";
+import { EASE_OUT, gsap, MM_QUERIES, useGSAP } from "../../_lib/gsap";
 import { ProductTour } from "./ProductTour";
 
 export function Hero() {

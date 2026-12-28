@@ -1,8 +1,8 @@
 import { BuildStage } from "./BuildStage";
 import { FeatureCard } from "./FeatureCard";
 import { FolderArt, MergeArt, PromptArt } from "./IntroArt";
-import { Reveal } from "./Reveal";
-import { Section, SectionHeading } from "./Section";
+import { Reveal } from "../Reveal";
+import { Section, SectionHeading } from "../Section";
 
 const CARDS = [
   {

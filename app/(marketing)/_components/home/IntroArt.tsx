@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUp, Check, Folder } from "lucide-react";
-import { ClaudeMark, CodexMark, CursorMark } from "./AgentIcons";
+import { ClaudeMark, CodexMark, CursorMark } from "../AgentIcons";
 import { FLOAT, Slide, Stage } from "./FeatureArt";
 import { FileGlyph } from "./FileGlyph";
 

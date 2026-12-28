@@ -1,5 +1,5 @@
-import { Reveal } from "./Reveal";
-import { Section, SectionHeading } from "./Section";
+import { Reveal } from "../Reveal";
+import { Section, SectionHeading } from "../Section";
 import { StepCarousel, type Step } from "./StepCarousel";
 
 const STEPS: Step[] = [

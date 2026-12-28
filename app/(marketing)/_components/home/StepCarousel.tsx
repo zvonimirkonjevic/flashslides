@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap, MM_QUERIES, useGSAP } from "../_lib/gsap";
+import { gsap, MM_QUERIES, useGSAP } from "../../_lib/gsap";
 import { StepScenes } from "./StepScenes";
 
 export interface Step {

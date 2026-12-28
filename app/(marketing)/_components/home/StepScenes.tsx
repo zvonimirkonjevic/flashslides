@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUp, Check, CreditCard, FileText } from "lucide-react";
-import { AgentInlineStrip, ClaudeMark } from "./AgentIcons";
-import { LogoMark } from "./Logo";
+import { AgentInlineStrip, ClaudeMark } from "../AgentIcons";
+import { LogoMark } from "../Logo";
 
 /*
  * Each step has two states inside the same white shape: a pill, then the panel it

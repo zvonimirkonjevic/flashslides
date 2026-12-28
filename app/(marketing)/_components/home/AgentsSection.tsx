@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { AGENT_PROMPT, MCP_URL } from "../../_lib/site";
-import { MM_QUERIES } from "../_lib/gsap";
-import { useCopy } from "../_lib/useCopy";
-import { AGENTS, ClaudeMark } from "./AgentIcons";
+import { AGENT_PROMPT, MCP_URL } from "../../../_lib/site";
+import { MM_QUERIES } from "../../_lib/gsap";
+import { useCopy } from "../../_lib/useCopy";
+import { AGENTS, ClaudeMark } from "../AgentIcons";
 import { GRAIN } from "./BuildStage";
 import { FLOAT } from "./FeatureArt";
-import { LogoTile } from "./Logo";
-import { Reveal } from "./Reveal";
-import { Section, SectionHeading } from "./Section";
+import { LogoTile } from "../Logo";
+import { Reveal } from "../Reveal";
+import { Section, SectionHeading } from "../Section";
 
 interface Setup {
   /** Where the code goes: a terminal, or the agent's own settings file. */

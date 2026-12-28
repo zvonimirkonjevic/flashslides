@@ -1,4 +1,4 @@
-import { SYMBOL } from "./Logo";
+import { SYMBOL } from "../Logo";
 
 /** A plate is a 16:9 slide, in its own flat coordinates. */
 const WIDTH = 520;

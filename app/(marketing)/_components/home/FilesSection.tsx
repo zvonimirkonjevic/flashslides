@@ -15,9 +15,9 @@ import { WindowDots } from "./AppWindow";
 import { DrawnLines } from "./BuildStage";
 import { Selection } from "./FeatureArt";
 import { PresenterDemo } from "./PresenterDemo";
-import { Reveal } from "./Reveal";
-import { Section, SectionHeading } from "./Section";
-import { SlideThumb } from "./SlideThumb";
+import { Reveal } from "../Reveal";
+import { Section, SectionHeading } from "../Section";
+import { SlideThumb } from "../SlideThumb";
 
 export function FilesSection() {
   return (
