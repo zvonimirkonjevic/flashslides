@@ -26,11 +26,9 @@ export const metadata: Metadata = {
   title: SITE_NAME,
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
       { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
       { url: "/icons/favicon-48.png", type: "image/png", sizes: "48x48" },
-      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
-      { url: "/icons/icon-512.png", type: "image/png", sizes: "512x512" },
     ],
     apple: [
       {

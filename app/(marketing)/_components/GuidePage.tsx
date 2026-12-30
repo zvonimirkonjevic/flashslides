@@ -40,7 +40,7 @@ export function GuideShell({
         graph={[
           webPageNode({
             path: guide.path,
-            name: guide.heading,
+            name: guide.title,
             description: guide.description,
             updated: guide.updated,
             breadcrumbId: `${url}#breadcrumb`,

@@ -12,7 +12,7 @@ import { JsonLd } from "./_components/JsonLd";
 import { LayersSection } from "./_components/home/LayersSection";
 import { WaitlistSection } from "./_components/WaitlistSection";
 import { FAQ_ITEMS } from "./_lib/faq";
-import { ORGANIZATION_REF, webPageNode } from "./_lib/siteSchema";
+import { ORGANIZATION_REF, WEBSITE_REF, webPageNode } from "./_lib/siteSchema";
 
 const HOME_TITLE =
   "Flashslides | AI presentation maker for Claude Code & Codex";
@@ -43,7 +43,7 @@ const STRUCTURED_DATA = [
   },
   {
     "@type": "WebSite",
-    "@id": `${SITE_URL}/#website`,
+    "@id": WEBSITE_REF["@id"],
     name: SITE_NAME,
     url: SITE_URL,
     inLanguage: "en",

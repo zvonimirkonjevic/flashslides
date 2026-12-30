@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://flashslides.ai"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://flashslides.ai"
 ).replace(/\/+$/, "");
 export const SITE_NAME = "Flashslides";
 export const MCP_URL = "https://mcp.flashslides.ai/mcp";
