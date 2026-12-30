@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { pageMetadata } from "../../_lib/site";
+import { JsonLd } from "../_components/JsonLd";
 import { Reveal } from "../_components/Reveal";
 import { WaitlistSection } from "../_components/WaitlistSection";
+import { webPageNode } from "../_lib/siteSchema";
 
-export const metadata = pageMetadata({
+const PAGE = {
   path: "/pricing",
   title: "Pricing & Fair Billing | Flashslides",
   description:
     "Simple, fair presentation billing: pay only for completed decks, never for failed runs or layout retries. Join the early-access waitlist.",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 const PLANS = [
   {
@@ -84,6 +88,15 @@ const GUARANTEES = [
 export default function PricingPage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageNode({
+            path: PAGE.path,
+            name: PAGE.title,
+            description: PAGE.description,
+          }),
+        ]}
+      />
       <section className="on-wash border-b border-[color:var(--color-rule-soft)] pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div
           style={{ paddingInline: "var(--gutter-x)" }}

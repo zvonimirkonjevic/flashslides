@@ -12,15 +12,20 @@ import { JsonLd } from "./_components/JsonLd";
 import { LayersSection } from "./_components/home/LayersSection";
 import { WaitlistSection } from "./_components/WaitlistSection";
 import { FAQ_ITEMS } from "./_lib/faq";
+import { ORGANIZATION_REF, webPageNode } from "./_lib/siteSchema";
+
+const HOME_TITLE =
+  "Flashslides | AI presentation maker for Claude Code & Codex";
+const HOME_DESCRIPTION =
+  "Turn any document into a designed, on-brand presentation from Claude Code, Codex or Cursor. Interactive HTML with presenter mode, plus PDF and PPTX.";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "Flashslides: AI presentation maker for Claude Code & Codex",
-  description:
-    "Turn any document into a designed, on-brand presentation from Claude Code, Codex or Cursor. Interactive HTML with presenter mode, plus PDF and PPTX.",
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
 });
 
-const ORGANIZATION = { "@id": `${SITE_URL}/#organization` };
+const ORGANIZATION = { "@id": ORGANIZATION_REF["@id"] };
 
 const STRUCTURED_DATA = [
   {
@@ -28,7 +33,13 @@ const STRUCTURED_DATA = [
     ...ORGANIZATION,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/flashslides.svg`,
+    description: HOME_DESCRIPTION,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
   },
   {
     "@type": "WebSite",
@@ -40,14 +51,21 @@ const STRUCTURED_DATA = [
   },
   {
     "@type": "SoftwareApplication",
+    "@id": `${SITE_URL}/#software`,
     name: SITE_NAME,
     url: SITE_URL,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
+    inLanguage: "en",
     description:
       "An MCP server and Claude plugin that turns documents into designed, on-brand presentations as interactive HTML with presenter mode, PDF and PPTX.",
     publisher: ORGANIZATION,
   },
+  webPageNode({
+    path: "/",
+    name: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  }),
   {
     "@type": "FAQPage",
     mainEntity: FAQ_ITEMS.map((item) => ({

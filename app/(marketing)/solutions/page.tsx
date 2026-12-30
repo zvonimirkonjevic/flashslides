@@ -9,16 +9,20 @@ import {
   Sparkles,
 } from "lucide-react";
 import { pageMetadata } from "../../_lib/site";
+import { JsonLd } from "../_components/JsonLd";
 import { Reveal } from "../_components/Reveal";
 import { WaitlistSection } from "../_components/WaitlistSection";
 import { BRAND, DOCUMENTS, HTML_DECKS, POWERPOINT } from "../_lib/guides";
+import { webPageNode } from "../_lib/siteSchema";
 
-export const metadata = pageMetadata({
+const PAGE = {
   path: "/solutions",
   title: "Solutions & Use Cases | Flashslides",
   description:
     "How founders, product & engineering teams, consultants, and analysts turn working documents into on-brand HTML, PDF and PPTX presentations.",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 const WORKFLOWS = [
   {
@@ -97,6 +101,15 @@ const RELATED_GUIDES = [
 export default function SolutionsPage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageNode({
+            path: PAGE.path,
+            name: PAGE.title,
+            description: PAGE.description,
+          }),
+        ]}
+      />
       <section className="on-wash border-b border-[color:var(--color-rule-soft)] pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div
           style={{ paddingInline: "var(--gutter-x)" }}

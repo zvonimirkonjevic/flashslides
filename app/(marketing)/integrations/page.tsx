@@ -2,16 +2,20 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Bot, Check } from "lucide-react";
 import { MCP_URL, pageMetadata } from "../../_lib/site";
 import { AGENTS, ClaudeMark } from "../_components/AgentIcons";
+import { JsonLd } from "../_components/JsonLd";
 import { Reveal } from "../_components/Reveal";
 import { WaitlistSection } from "../_components/WaitlistSection";
 import { CLAUDE_CODE, MCP_SERVER } from "../_lib/guides";
+import { webPageNode } from "../_lib/siteSchema";
 
-export const metadata = pageMetadata({
+const PAGE = {
   path: "/integrations",
   title: "Integrations & AI Agents | Flashslides",
   description:
     "Connect Flashslides via Remote MCP to Claude Code, OpenAI Codex, Cursor, Windsurf, Cline, OpenCode, Zed, claude.ai, Claude Cowork, or your own agent.",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 const CLIENT_LIST = [
   ...AGENTS.map((agent) => ({
@@ -64,6 +68,15 @@ const PROTOCOL_HIGHLIGHTS = [
 export default function IntegrationsPage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageNode({
+            path: PAGE.path,
+            name: PAGE.title,
+            description: PAGE.description,
+          }),
+        ]}
+      />
       <section className="on-wash border-b border-[color:var(--color-rule-soft)] pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div
           style={{ paddingInline: "var(--gutter-x)" }}

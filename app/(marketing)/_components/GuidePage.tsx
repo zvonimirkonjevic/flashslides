@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SITE_URL } from "../../_lib/site";
 import { GUIDE_INDEX, GUIDES, type Guide, type GuideMeta } from "../_lib/guides";
+import { webPageNode } from "../_lib/siteSchema";
 import { GuideProseEnhancer } from "./GuideEnhancer";
 import { JsonLd } from "./JsonLd";
 import { Reveal } from "./Reveal";
@@ -37,17 +38,13 @@ export function GuideShell({
     <>
       <JsonLd
         graph={[
-          {
-            "@type": "WebPage",
-            "@id": url,
-            url,
+          webPageNode({
+            path: guide.path,
             name: guide.heading,
             description: guide.description,
-            dateModified: guide.updated,
-            inLanguage: "en",
-            isPartOf: { "@id": `${SITE_URL}/#website` },
-            breadcrumb: { "@id": `${url}#breadcrumb` },
-          },
+            updated: guide.updated,
+            breadcrumbId: `${url}#breadcrumb`,
+          }),
           {
             "@type": "BreadcrumbList",
             "@id": `${url}#breadcrumb`,

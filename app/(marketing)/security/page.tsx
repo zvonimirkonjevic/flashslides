@@ -9,16 +9,20 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { pageMetadata } from "../../_lib/site";
+import { JsonLd } from "../_components/JsonLd";
 import { Reveal } from "../_components/Reveal";
 import { WaitlistSection } from "../_components/WaitlistSection";
 import { MCP_SERVER } from "../_lib/guides";
+import { webPageNode } from "../_lib/siteSchema";
 
-export const metadata = pageMetadata({
+const PAGE = {
   path: "/security",
   title: "Security & Data Handling | Flashslides",
   description:
     "How Flashslides handles working documents, structured source.md briefs, encrypted MCP transport, and local deck files.",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 const PILLARS = [
   {
@@ -75,6 +79,15 @@ const LIFECYCLE = [
 export default function SecurityPage() {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageNode({
+            path: PAGE.path,
+            name: PAGE.title,
+            description: PAGE.description,
+          }),
+        ]}
+      />
       <section className="on-wash border-b border-[color:var(--color-rule-soft)] pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div
           style={{ paddingInline: "var(--gutter-x)" }}
