@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://flashslides.ai";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://flashslides.ai"
+).replace(/\/+$/, "");
 export const SITE_NAME = "Flashslides";
 export const MCP_URL = "https://mcp.flashslides.ai/mcp";
 export const AGENT_PROMPT = `Connect yourself to the Flashslides MCP server. It is a remote server over streamable HTTP, named "flashslides", at ${MCP_URL}. Add it so it works in every project, and tell me if I need to restart you.
@@ -29,6 +30,7 @@ export function pageMetadata({ path, title, description }: PageMeta): Metadata {
     alternates: { canonical: path },
     openGraph: {
       type: "website",
+      locale: "en_US",
       siteName: SITE_NAME,
       title,
       description,

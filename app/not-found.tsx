@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_NAME } from "./_lib/site";
 import { WaitlistSection } from "./(marketing)/_components/WaitlistSection";
 import MarketingLayout from "./(marketing)/layout";
 
 export const metadata: Metadata = {
-  title: "Not Found",
+  title: `Not Found | ${SITE_NAME}`,
   description: "The page you are looking for doesn't exist or has been moved.",
 };
 

@@ -1,4 +1,6 @@
 import { COMPANY, type LegalDoc } from "../_lib/legal";
+import { webPageNode } from "../_lib/siteSchema";
+import { JsonLd } from "./JsonLd";
 import { WaitlistSection } from "./WaitlistSection";
 
 const DATE = new Intl.DateTimeFormat("en-GB", {
@@ -15,6 +17,16 @@ interface LegalPageProps {
 export function LegalPage({ doc, intro, children }: LegalPageProps) {
   return (
     <>
+      <JsonLd
+        graph={[
+          webPageNode({
+            path: doc.path,
+            name: doc.title,
+            description: doc.description,
+            updated: doc.updated,
+          }),
+        ]}
+      />
       <header
         style={{ paddingInline: "var(--gutter-x)" }}
         className="on-wash border-b border-[color:var(--color-rule-soft)] pt-14 pb-12 sm:pt-20 sm:pb-16"
